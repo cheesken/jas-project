@@ -57,6 +57,7 @@ def _patched_service(raw_results, kg=None, kg_results=None):
     service._store.count.return_value = len(raw_results)
     graph = kg or KnowledgeGraph(graph_path="/nonexistent/kg.json")
     service._graph = lambda: graph
+    service.multihop = False  # single-hop KG tests; multi-hop has its own tests
     return service
 
 

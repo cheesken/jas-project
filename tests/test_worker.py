@@ -373,8 +373,10 @@ def test_browser_history_chunk_metadata_overrides_file_defaults():
         "browser_type": "chrome",
         "source_path": history,
         "file_type": "browser_history",
+        "ts": 1773601200,  # numeric copy of the visit time, for time-scoped search
     }
     assert second["last_modified"] == "2024-05-01T00:00:00+00:00"
+    assert second["ts"] == 1714521600
     assert "url" not in second
     assert _statuses(db)[-1] == "COMPLETED"
 

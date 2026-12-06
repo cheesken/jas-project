@@ -283,7 +283,9 @@ def _write_history(path: str, visits: List[dict]) -> None:
                     last_visit_time INTEGER NOT NULL, hidden INTEGER DEFAULT 0 NOT NULL)""")
     rows = []
     for n, v in enumerate(visits):
-        when = BASE_TIME - timedelta(hours=7 * n + 1)
+        # Visits with their own time (benchmark/memory_scenarios.py) keep it.
+        when = (datetime.fromisoformat(v["at"]).replace(tzinfo=timezone.utc) if "at" in v
+                else BASE_TIME - timedelta(hours=7 * n + 1))
         rows.append((v["url"], v["title"], 1 + n % 5, int((when - WEBKIT_EPOCH).total_seconds() * 1_000_000)))
     conn.executemany("INSERT INTO urls (url, title, visit_count, last_visit_time) VALUES (?, ?, ?, ?)", rows)
     conn.commit()

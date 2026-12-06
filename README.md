@@ -50,7 +50,9 @@ docker run --rm --network jas-project_default -v "$HOME:$HOME" -v "$PWD":/repo -
 cd frontend && npm run test:e2e
 ```
 
-Retrieval (10A) and latency (10B) benchmarks: see [backend/benchmark/README.md](backend/benchmark/README.md).
+Retrieval (10A), latency (10B) and memory benchmarks: see [backend/benchmark/README.md](backend/benchmark/README.md).
+
+Time-scoped search uses a numeric `ts` stored on each chunk at ingest. Chunks indexed before it existed fall back to `last_modified`; `POST /reindex` adds it everywhere.
 
 `pyproject.toml` adds `backend/` to `sys.path`, so imports like `from services.db import SQLiteDB` resolve without any `PYTHONPATH` export.
 
@@ -60,7 +62,7 @@ Retrieval (10A) and latency (10B) benchmarks: see [backend/benchmark/README.md](
 |------|-------|-------|
 | `backend/api/main.py` | Shamathmika | FastAPI app, router wiring, lifespan |
 | `backend/api/ingest.py` | Ananya | `POST /ingest` (`force` re-runs an indexed file), `GET /ingest/{job_id}`, `POST /reindex` (re-runs every indexed file) |
-| `backend/api/query.py` | Shamathmika | `GET /query` |
+| `backend/api/query.py` | Shamathmika | `GET /query`, `GET /query/stream`: abstains when nothing relevant is found, reports the time window or anchor event, graph connections and a per-sentence answer check |
 | `backend/api/status.py` | Jahnavi | `GET /status` |
 | `backend/parsers/base.py` | Ananya | `Chunk`, `ParseError` |
 | `backend/parsers/pdf.py` | Ananya | `parse_pdf()` |
@@ -69,12 +71,15 @@ Retrieval (10A) and latency (10B) benchmarks: see [backend/benchmark/README.md](
 | `backend/services/embedding.py` | Ananya | `EmbeddingService` |
 | `backend/services/vector_store.py` | Jahnavi | ChromaDB adapter |
 | `backend/services/db.py` | Jahnavi | SQLite adapter |
-| `backend/services/query.py` | Jahnavi | `QueryService`, `Result`, `search()`, `count()` |
+| `backend/services/query.py` | Jahnavi | `QueryService`, `Result`, `search()`, `retrieve()`, `count()`; time-scoped and episodic search, multi-hop graph paths and bridges |
+| `backend/services/timescope.py` | Shamathmika | Time phrases ("last week", "in July", "before I booked…") to search windows |
+| `backend/services/faithfulness.py` | Shamathmika | Checks each answer sentence against the excerpts it was given |
 | `backend/services/ollama.py` | Shamathmika | `OllamaService`, error classes |
 | `backend/worker/celery_app.py` | Jahnavi | Celery configuration |
 | `backend/worker/tasks.py` | Jahnavi | `ingest_task` |
 | `backend/scripts/init_db.py` | Shamathmika | Standalone DB initializer |
 | `backend/benchmark/` | Jahnavi | Retrieval benchmark (NDCG@10, P@5, MRR vs BM25) and query latency benchmark |
+| `backend/benchmark/memory.py` | Shamathmika | Memory benchmark: temporal, episodic, multi-hop and unanswerable queries, abstention and answer checking |
 | `backend/scripts/eval_ner.py` | Jahnavi | NER precision/recall/F1 on `tests/fixtures/ner_eval.jsonl` |
 | `backend/Dockerfile` | Shamathmika | |
 | `backend/requirements.txt` | Shamathmika | Pinned dependencies |

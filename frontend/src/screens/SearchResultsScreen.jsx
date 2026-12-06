@@ -43,6 +43,23 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
   },
+  note: {
+    fontSize: '13px',
+    color: '#6B6259',
+    marginBottom: '12px',
+  },
+  check: {
+    marginTop: '12px',
+    paddingTop: '10px',
+    borderTop: '1px solid #E8E2DA',
+    fontSize: '13px',
+    color: '#6B6259',
+  },
+  unsupported: {
+    margin: '6px 0 0',
+    paddingLeft: '18px',
+    color: '#8A4B12',
+  },
 };
 
 export default function SearchResultsScreen({ query, onSearch }) {
@@ -51,6 +68,8 @@ export default function SearchResultsScreen({ query, onSearch }) {
   const [results, setResults] = useState([]);
   const [response, setResponse] = useState('');
   const [error, setError] = useState(null);
+  const [interpretation, setInterpretation] = useState(null);
+  const [verification, setVerification] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -59,6 +78,8 @@ export default function SearchResultsScreen({ query, onSearch }) {
     setError(null);
     setResults([]);
     setResponse('');
+    setInterpretation(null);
+    setVerification(null);
 
     const controller = new AbortController();
 
@@ -86,10 +107,13 @@ export default function SearchResultsScreen({ query, onSearch }) {
 
             if (data.type === 'results') {
               setResults(data.results);
+              setInterpretation(data.interpretation || null);
               setLoading(false);
               setStreaming(true);
             } else if (data.type === 'token') {
               setResponse((prev) => prev + data.token);
+            } else if (data.type === 'verification') {
+              setVerification(data.verification);
             } else if (data.type === 'done') {
               setStreaming(false);
             } else if (data.type === 'error') {
@@ -125,10 +149,24 @@ export default function SearchResultsScreen({ query, onSearch }) {
 
       {!loading && !error && (
         <>
+          {interpretation && (
+            <div style={styles.note} data-testid="interpretation">{interpretation}</div>
+          )}
+
           {(response || streaming) && (
             <div style={styles.responseBox}>
               {response}
               {streaming && <span style={{ opacity: 0.5 }}>▋</span>}
+              {verification && verification.supported < verification.total && (
+                <div style={styles.check} data-testid="verification">
+                  Not found in your documents, so double-check:
+                  <ul style={styles.unsupported}>
+                    {verification.sentences.filter((s) => !s.supported).map((s) => (
+                      <li key={s.text}>“{s.text}”</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
 

@@ -66,6 +66,7 @@ class KnowledgeGraph:
         self.dirty = False
         self._mtime: Optional[float] = None
         self._name_index: Dict[str, List[str]] = {}
+        self._aliases: Dict[str, List[str]] = {}
 
     def load(self) -> None:
         try:
@@ -255,6 +256,7 @@ class KnowledgeGraph:
         return pairs[:limit] if limit is not None else pairs
 
     def find_entities(self, text: str) -> List[str]:
+        """Entities named in text, each followed by its aliases ("Kavya" -> "Kavya Menon")."""
         tokens = normalize_name(text).split()
         matched: List[str] = []
         i = 0
@@ -263,12 +265,38 @@ class KnowledgeGraph:
                 phrase = " ".join(tokens[i:i + n])
                 ids = self._name_index.get(phrase)
                 if ids:
-                    matched.extend(e for e in ids if e not in matched)
+                    for e in ids:
+                        matched.extend(a for a in [e] + self.aliases(e) if a not in matched)
                     i += n
                     break
             else:
                 i += 1
         return matched
+
+    def aliases(self, entity_id: str) -> List[str]:
+        return list(self._aliases.get(entity_id, []))
+
+    def entities_in_doc(self, doc_id: str) -> List[dict]:
+        # ponytail: linear scan over nodes; keep a doc -> entities index if graphs grow past ~100k nodes.
+        return [self._node(n) for n, attrs in self.graph.nodes(data=True) if doc_id in attrs.get("source_docs", [])]
+
+    def path(self, entity_a: str, entity_b: str, max_hops: int = 3) -> List[Tuple[dict, dict, List[str]]]:
+        """Shortest chain of co-occurrences linking two entities, as (from, to, shared_docs) hops.
+
+        Empty when they aren't connected within max_hops.
+        """
+        if entity_a not in self.graph or entity_b not in self.graph or entity_a == entity_b:
+            return []
+        try:
+            nodes = nx.shortest_path(self.graph, entity_a, entity_b)
+        except nx.NetworkXNoPath:
+            return []
+        if len(nodes) - 1 > max_hops:
+            return []
+        return [
+            (self._node(a), self._node(b), list(self.graph.edges[a, b].get("shared_docs", [])))
+            for a, b in zip(nodes, nodes[1:])
+        ]
 
     def search_entities(self, query: str, limit: int = 20) -> List[dict]:
         needle = normalize_name(query)
@@ -328,6 +356,41 @@ class KnowledgeGraph:
                 continue
             index.setdefault(key, []).append(n)
         self._name_index = index
+        self._aliases = _person_aliases(self.graph)
+
+
+def _name_matches(short: List[str], full: List[str]) -> bool:
+    """True if every token of short appears in full, in order; one letter matches an initial."""
+    i = 0
+    for token in short:
+        while i < len(full) and not (full[i] == token or (len(token) == 1 and full[i].startswith(token))):
+            i += 1
+        if i == len(full):
+            return False
+        i += 1
+    return True
+
+
+def _person_aliases(graph: nx.Graph) -> Dict[str, List[str]]:
+    """Link short PERSON names to the one longer name they abbreviate.
+
+    "Kavya", "K. Menon" and "Kavya Menon" are the same person when only one
+    known person fits. Ambiguous short names ("Priya" with two Priyas) stay apart.
+    ponytail: name-shape matching, O(people^2) per load; context-aware entity resolution is the upgrade.
+    """
+    people = {n: normalize_name(a.get("name", "")).split()
+              for n, a in graph.nodes(data=True) if a.get("entity_type") == "PERSON"}
+    aliases: Dict[str, List[str]] = {}
+    for short_id, short in people.items():
+        if not short:
+            continue
+        fits = [full_id for full_id, full in people.items()
+                if len(full) >= len(short) and len("".join(full)) > len("".join(short))
+                and _name_matches(short, full)]
+        if len(fits) == 1:
+            aliases.setdefault(short_id, []).append(fits[0])
+            aliases.setdefault(fits[0], []).append(short_id)
+    return aliases
 
 
 _graph: Optional[KnowledgeGraph] = None

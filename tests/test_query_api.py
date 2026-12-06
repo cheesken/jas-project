@@ -5,6 +5,11 @@ from fastapi.testclient import TestClient
 # Pre-import so patch("api.query.*") can resolve the module by name.
 import api.query  # noqa: F401
 import api.main   # noqa: F401
+from services.query import Retrieval
+
+
+def _ret(results):
+    return Retrieval(list(results), top_similarity=0.9)
 
 
 def make_result(n: int) -> MagicMock:
@@ -25,7 +30,7 @@ def client():
     # Import app inside the fixture so patches applied in individual tests
     # take effect before the module-level singleton is accessed.
     with patch("api.query.count", return_value=5), \
-         patch("api.query.search", return_value=[make_result(0)]), \
+         patch("api.query.retrieve", return_value=_ret([make_result(0)])), \
          patch("api.query.OllamaService"):
         from api.main import app
         return TestClient(app, raise_server_exceptions=False)
@@ -35,7 +40,7 @@ class TestQueryEndpoint:
     def test_valid_query_populated_db_ollama_works(self):
         results = [make_result(i) for i in range(3)]
         with patch("api.query.count", return_value=5), \
-             patch("api.query.search", return_value=results) as mock_search, \
+             patch("api.query.retrieve", return_value=_ret(results)) as mock_retrieve, \
              patch("api.query.OllamaService") as mock_ollama_cls:
             mock_ollama_cls.return_value.generate.return_value = "answer"
             from api.main import app
@@ -58,7 +63,7 @@ class TestQueryEndpoint:
 
     def test_whitespace_only_q_returns_422(self):
         with patch("api.query.count", return_value=5), \
-             patch("api.query.search", side_effect=ValueError("Query must not be empty")):
+             patch("api.query.retrieve", side_effect=ValueError("Query must not be empty")):
             from api.main import app
             c = TestClient(app, raise_server_exceptions=False)
             r = c.get("/query", params={"q": "  "})
@@ -73,7 +78,7 @@ class TestQueryEndpoint:
 
     def test_empty_db_returns_200_with_no_documents_message(self):
         with patch("api.query.count", return_value=0) as mock_count, \
-             patch("api.query.search") as mock_search:
+             patch("api.query.retrieve") as mock_retrieve:
             from api.main import app
             c = TestClient(app, raise_server_exceptions=False)
             r = c.get("/query", params={"q": "hello"})
@@ -82,11 +87,11 @@ class TestQueryEndpoint:
         body = r.json()
         assert body["results"] == []
         assert body["response"].startswith("No documents")
-        mock_search.assert_not_called()
+        mock_retrieve.assert_not_called()
 
     def test_populated_db_no_matches(self):
         with patch("api.query.count", return_value=5), \
-             patch("api.query.search", return_value=[]), \
+             patch("api.query.retrieve", return_value=_ret([])), \
              patch("api.query.OllamaService") as mock_ollama_cls:
             from api.main import app
             c = TestClient(app, raise_server_exceptions=False)
@@ -101,7 +106,7 @@ class TestQueryEndpoint:
     def test_ollama_unavailable_fallback(self):
         from services.ollama import OllamaUnavailableError
         with patch("api.query.count", return_value=5), \
-             patch("api.query.search", return_value=[make_result(0)]), \
+             patch("api.query.retrieve", return_value=_ret([make_result(0)])), \
              patch("api.query.OllamaService") as mock_ollama_cls:
             mock_ollama_cls.return_value.generate.side_effect = OllamaUnavailableError("down")
             from api.main import app
@@ -116,7 +121,7 @@ class TestQueryEndpoint:
     def test_ollama_timeout_fallback(self):
         from services.ollama import OllamaTimeoutError
         with patch("api.query.count", return_value=5), \
-             patch("api.query.search", return_value=[make_result(0)]), \
+             patch("api.query.retrieve", return_value=_ret([make_result(0)])), \
              patch("api.query.OllamaService") as mock_ollama_cls:
             mock_ollama_cls.return_value.generate.side_effect = OllamaTimeoutError("timeout")
             from api.main import app
@@ -128,18 +133,18 @@ class TestQueryEndpoint:
 
     def test_top_k_passed_to_search(self):
         with patch("api.query.count", return_value=5), \
-             patch("api.query.search", return_value=[make_result(0)]) as mock_search, \
+             patch("api.query.retrieve", return_value=_ret([make_result(0)])) as mock_retrieve, \
              patch("api.query.OllamaService") as mock_ollama_cls:
             mock_ollama_cls.return_value.generate.return_value = "ok"
             from api.main import app
             c = TestClient(app, raise_server_exceptions=False)
             c.get("/query", params={"q": "test", "top_k": 5})
 
-        mock_search.assert_called_once_with(query="test", k=5)
+        mock_retrieve.assert_called_once_with(query="test", k=5)
 
     def test_source_path_not_in_response(self):
         with patch("api.query.count", return_value=5), \
-             patch("api.query.search", return_value=[make_result(0)]), \
+             patch("api.query.retrieve", return_value=_ret([make_result(0)])), \
              patch("api.query.OllamaService") as mock_ollama_cls:
             mock_ollama_cls.return_value.generate.return_value = "ok"
             from api.main import app

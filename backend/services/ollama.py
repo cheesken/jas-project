@@ -2,7 +2,7 @@ import json
 import os
 import logging
 import requests
-from typing import Generator, List
+from typing import Generator, List, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -21,8 +21,10 @@ class OllamaService:
         "Do not use any knowledge from outside these excerpts. "
         "Do not guess or make up information. "
         "If the excerpts contain relevant information, share it even if it is only a partial answer — do not withhold it. "
+        "After each fact, cite the excerpt it came from in square brackets, like [2]. "
         "Only say \"I could not find that in your documents\" if the excerpts contain truly nothing relevant.\n\n"
         "Excerpts from the user's documents:\n{context}\n\n"
+        "{notes}"
         "Question: {query}\n"
         "Answer (based only on the excerpts above):"
     )
@@ -32,17 +34,20 @@ class OllamaService:
         self.model = model or os.environ.get("OLLAMA_MODEL", "llama3:8b")
         self.timeout_seconds = 120
 
-    def _build_prompt(self, query: str, context_chunks: List[str]) -> str:
+    def _build_prompt(self, query: str, context_chunks: List[str], notes: Optional[List[str]] = None) -> str:
         if context_chunks:
             context = "\n\n".join(
-                f"[Excerpt {i+1}]\n{chunk}" for i, chunk in enumerate(context_chunks)
+                f"[{i+1}]\n{chunk}" for i, chunk in enumerate(context_chunks)
             )
         else:
             context = "(no context)"
-        return self.PROMPT_TEMPLATE.format(context=context, query=query)
+        # Notes: how the excerpts were found (time window, knowledge-graph links),
+        # so the model can chain facts that sit in different excerpts.
+        notes_text = ("How these excerpts relate:\n" + "\n".join(f"- {n}" for n in notes) + "\n\n") if notes else ""
+        return self.PROMPT_TEMPLATE.format(context=context, query=query, notes=notes_text)
 
-    def generate(self, query: str, context_chunks: List[str]) -> str:
-        prompt = self._build_prompt(query, context_chunks)
+    def generate(self, query: str, context_chunks: List[str], notes: Optional[List[str]] = None) -> str:
+        prompt = self._build_prompt(query, context_chunks, notes)
         try:
             response = requests.post(
                 f"{self.base_url}/api/generate",
@@ -69,8 +74,10 @@ class OllamaService:
         except (ValueError, KeyError) as e:
             raise OllamaUnavailableError(f"Ollama returned malformed response: {e}") from e
 
-    def generate_stream(self, query: str, context_chunks: List[str]) -> Generator[str, None, None]:
-        prompt = self._build_prompt(query, context_chunks)
+    def generate_stream(
+        self, query: str, context_chunks: List[str], notes: Optional[List[str]] = None
+    ) -> Generator[str, None, None]:
+        prompt = self._build_prompt(query, context_chunks, notes)
         try:
             response = requests.post(
                 f"{self.base_url}/api/generate",

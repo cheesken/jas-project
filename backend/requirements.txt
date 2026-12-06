@@ -2,6 +2,7 @@ fastapi==0.110.0
 uvicorn[standard]==0.27.1
 pydantic==2.6.4
 celery==5.3.6
+kombu==5.3.7  # celery 5.3 needs kombu<6; kombu 5.5+ rejects redis==5.0.3
 redis==5.0.3
 pdfplumber==0.10.4
 tiktoken==0.6.0

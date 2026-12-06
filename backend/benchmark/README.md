@@ -19,6 +19,14 @@ docker run --rm -v "$PWD":/repo -w /repo/backend -e PYTHONPATH=/repo/backend \
 
 Each writes a JSON and a Markdown report to `results/`.
 
+```bash
+# Memory benchmark: time-scoped, episodic, multi-hop and unanswerable queries
+docker run --rm -v "$PWD":/repo -w /repo/backend -e PYTHONPATH=/repo/backend \
+  jas-project-api python -m benchmark.memory --size 500
+# add --llm (and -e OLLAMA_URL=http://host.docker.internal:11434) to also
+# generate real answers with the local LLM and check them sentence by sentence
+```
+
 ## Test set
 
 `scenarios.py` holds the 50 queries (14 single keyword, 14 multi-word phrase,
@@ -52,3 +60,59 @@ Because each query has four relevant documents, the best possible P@5 is 0.80.
 - Email is ingested as plain text; `.eml` parsing (US-F-05) isn't built.
 - Latency depends heavily on the machine: the local LLM shares memory with
   Docker and everything else running.
+
+## Memory benchmark (`memory.py`)
+
+Plain semantic search answers "which documents match these words". A memory
+system also gets asked *when* ("the mechanic's quote last week"), *what else
+was happening* ("what was I reading before I booked the flight?"), questions
+whose answer never mentions the subject ("which trail did Vikram's sister
+recommend?" — answered by a note about Kavya Menon), and questions it simply
+has no answer to. `memory_scenarios.py` adds 34 such queries and 62
+timestamped documents on top of the 500-document corpus above. The base files'
+times are spread over the 120 days before the query date (Sep 30, 2026).
+
+| Kind | Queries | What makes it hard |
+| --- | --- | --- |
+| temporal | 10 | Two near-identical documents from different times; only the time phrase picks the right one |
+| episodic | 6 | Answer pages share no words with the question; they are only near the anchor event in time |
+| multihop | 8 | The answer document never names the query's subject; a second document links them, plus a near-miss distractor |
+| unanswerable | 10 | Nothing in the corpus answers it |
+
+Ablation ladder: `semantic+kg` is the system before this work; `+temporal`
+adds time scopes and episodic search (`services/timescope.py`), `+multihop`
+adds graph paths, bridges and person-name resolution (`services/query.py`,
+`services/graph.py`), `full` is both.
+
+Results ([memory_500.md](results/memory_500.md)):
+
+| NDCG@10 | original 50 | temporal | episodic | multihop |
+| --- | --- | --- | --- | --- |
+| bm25 | 0.757 | 0.617 | 0.362 | 0.690 |
+| semantic+kg (before) | 0.841 | 0.684 | 0.330 | 0.723 |
+| full | 0.840 | 0.900 | 0.818 | 0.802 |
+
+- The new stages cost nothing on the original 50 queries (0.841 vs 0.840).
+- Abstention at the default threshold 0.45: 9/10 unanswerable queries get
+  "not in your documents"; 5/74 answerable ones are wrongly refused (their
+  results are still shown).
+- Answer checking (`services/faithfulness.py`, threshold 0.6) accepts 136/136
+  sentences from the retrieved answer, wrongly accepts 1/141 sentences from
+  unrelated documents and 3/25 from same-topic documents that weren't retrieved.
+
+Known failures and limits:
+
+- t06 ("committee meeting notes this month"): the time filter works, but the
+  embedding model scores the note at 0.22 against the query, below unrelated
+  documents in the window.
+- e05 ("pages I visited before I submitted the scholarship application"): the
+  anchor search matches the scholarship FAQ page (0.63) over the submission
+  email (0.60), so the window ends before the pages it should contain.
+- The abstention and support thresholds were chosen on this same query set; a
+  held-out set would give an unbiased estimate.
+- Supported sentences in the answer-checking test are copied from the source,
+  which is easier than checking an LLM's paraphrase; `--llm` measures that,
+  but needs Ollama.
+- The base corpus's q33 rent receipt is dated Sep 1 (`PINNED_TIMES`): its text
+  says October, but the queries are asked on Sep 30, and "this month" must
+  contain it.

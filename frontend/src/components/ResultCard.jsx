@@ -25,11 +25,6 @@ const styles = {
     borderRadius: '999px',
     whiteSpace: 'nowrap',
   },
-  score: {
-    color: '#6B6259',
-    fontSize: '12px',
-    whiteSpace: 'nowrap',
-  },
   fileName: {
     fontSize: '16px',
     fontWeight: 600,
@@ -89,7 +84,6 @@ export default function ResultCard({
         <span data-testid="result-source" style={{ ...styles.badge, backgroundColor: source.badgeBg, color: source.badgeText }}>
           {sourceType}
         </span>
-        <span data-testid="result-score" style={styles.score}>Score: {Number(score).toFixed(2)}</span>
       </div>
       <h3 data-testid="result-file" style={styles.fileName}>{fileName}</h3>
       <p data-testid="result-excerpt" style={styles.excerpt}>{content}</p>

@@ -103,6 +103,10 @@ def ingest_task(self, job_id: str):
             }
             for c in chunks
         ]
+        # Numeric copy of the timestamp: Chroma range filters ($gte/$lt) only work
+        # on numbers, and time-scoped queries ("last week") filter on it.
+        for meta in metadatas:
+            meta["ts"] = int(datetime.fromisoformat(meta["last_modified"]).timestamp())
 
         # A new job for an already-indexed path (re-imported browser history, an
         # edited file) replaces that path's chunks instead of duplicating them.

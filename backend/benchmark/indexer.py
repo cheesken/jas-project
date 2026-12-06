@@ -30,7 +30,10 @@ def corpus_files(corpus_dir: str) -> List[tuple]:
     for folder, file_type in FILE_TYPES.items():
         for name in sorted(os.listdir(os.path.join(corpus_dir, folder))):
             files.append((os.path.join(corpus_dir, folder, name), file_type))
-    files.append((os.path.join(corpus_dir, "browser", "History"), "browser_history"))
+    # browser/History, plus extra history databases such as browser_memory/History.
+    for folder in sorted(os.listdir(corpus_dir)):
+        if folder.startswith("browser") and os.path.isfile(os.path.join(corpus_dir, folder, "History")):
+            files.append((os.path.join(corpus_dir, folder, "History"), "browser_history"))
     return files
 
 

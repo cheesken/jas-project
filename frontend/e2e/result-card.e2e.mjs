@@ -85,14 +85,13 @@ try {
   const cards = await page.$$eval('[data-testid="result-card"]', (els) => els.map((el) => {
     const text = (id) => el.querySelector(`[data-testid="${id}"]`)?.textContent.trim() ?? '';
     return {
-      source: text('result-source'), score: text('result-score'), file: text('result-file'),
+      source: text('result-source'), file: text('result-file'),
       excerpt: text('result-excerpt'), date: text('result-date'),
     };
   }));
   assert.ok(cards.length >= 1 && cards.length <= 10, `expected 1-10 cards, got ${cards.length}`);
   for (const c of cards) {
     assert.ok(SOURCE_TYPES.includes(c.source), `source type badge: ${c.source}`);
-    assert.match(c.score, /^Score: \d\.\d{2}$/);
     assert.ok(c.file.length > 0, 'file name');
     assert.ok(c.excerpt.length > 0, 'excerpt');
     assert.match(c.date, DATE_LINE);
