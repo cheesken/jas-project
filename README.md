@@ -9,8 +9,10 @@ Group: Ananya Makwana, Jahnavi Kedia, FNU Shamathmika · Mentor: Gopinath Vinodh
 Build the installer (Apple silicon; add `--x64` to the `dist` script for Intel Macs):
 
 ```bash
-cd frontend && npm install && npm run dist   # -> frontend/release/Personal Memory-<version>-arm64.dmg
+cd frontend && npm install && npm run dist   # -> "Personal Memory.dmg" in the repo root
 ```
+
+Each build replaces `Personal Memory.dmg` at the repo root, so pulling the repo gets the latest installer.
 
 To install: open the `.dmg` and drag **Personal Memory** to Applications. The
 first launch walks through what's missing:

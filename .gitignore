@@ -44,3 +44,4 @@ frontend/e2e/artifacts/
 
 # Installer output (npm run dist)
 frontend/release/
+data-backup-*/
