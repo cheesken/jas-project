@@ -41,3 +41,6 @@ data/*
 
 # Playwright e2e screenshots
 frontend/e2e/artifacts/
+
+# Installer output (npm run dist)
+frontend/release/

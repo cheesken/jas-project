@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:unit": "node --test electron/services.test.mjs",
-    "test:e2e": "node e2e/result-card.e2e.mjs && node e2e/unified-view.e2e.mjs && node e2e/status-panel.e2e.mjs"
+    "test:e2e": "node e2e/result-card.e2e.mjs && node e2e/unified-view.e2e.mjs && node e2e/status-panel.e2e.mjs",
+    "dist": "vite build && electron-builder --mac dmg"
   },
   "dependencies": {
     "d3": "^7.9.0",
@@ -19,7 +20,47 @@
     "@vitejs/plugin-react": "^4.2.1",
     "concurrently": "^8.2.2",
     "electron": "^28.1.0",
+    "electron-builder": "^25.1.8",
     "playwright": "1.49",
     "vite": "^5.1.0"
+  },
+  "description": "Private, on-device search and answers over your documents and browser history",
+  "author": "Ananya Makwana, Jahnavi Kedia, FNU Shamathmika",
+  "build": {
+    "appId": "edu.sjsu.personalmemory",
+    "productName": "Personal Memory",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "!electron/*.test.mjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../docker-compose.yml",
+        "to": "docker-compose.yml"
+      },
+      {
+        "from": "../backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!**/*.pyc",
+          "!benchmark/results/**"
+        ]
+      }
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "identity": null
+    },
+    "dmg": {
+      "title": "Personal Memory"
+    },
+    "directories": {
+      "output": "release"
+    }
   }
 }

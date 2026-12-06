@@ -5,7 +5,13 @@ const path = require('path');
 
 const API = 'http://localhost:8000';
 const OLLAMA = 'http://localhost:11434';
-const COMPOSE_FILE = path.resolve(__dirname, '..', '..', 'docker-compose.yml');
+// Installed app: compose file and backend source ship in Resources, and data
+// lives in Application Support (the app bundle is read-only). From the repo:
+// the repo's compose file and ./data, as before.
+const BUNDLED_COMPOSE = process.resourcesPath ? path.join(process.resourcesPath, 'docker-compose.yml') : '';
+const INSTALLED = Boolean(BUNDLED_COMPOSE) && fs.existsSync(BUNDLED_COMPOSE);
+const COMPOSE_FILE = INSTALLED ? BUNDLED_COMPOSE : path.resolve(__dirname, '..', '..', 'docker-compose.yml');
+const DATA_DIR = path.join(os.homedir(), 'Library', 'Application Support', 'Personal Memory', 'data');
 const DOCKER_APP = '/Applications/Docker.app';
 const BIN_DIRS = [
   '/usr/local/bin',
@@ -14,7 +20,11 @@ const BIN_DIRS = [
   path.join(DOCKER_APP, 'Contents', 'Resources', 'bin'),
   '/Applications/Ollama.app/Contents/Resources',
 ];
-const ENV = { ...process.env, PATH: [...BIN_DIRS, process.env.PATH || ''].join(':') };
+const ENV = {
+  ...process.env,
+  PATH: [...BIN_DIRS, process.env.PATH || ''].join(':'),
+  ...(INSTALLED ? { JAS_DATA_DIR: DATA_DIR } : {}),
+};
 
 const BACKEND_START_TIMEOUT_MS = 45 * 60 * 1000;
 const OLLAMA_START_TIMEOUT_MS = 30 * 1000;
@@ -72,6 +82,7 @@ function createServiceManager(onUpdate) {
     if (!(await run(docker, ['info'])).ok) return set({ backend: 'docker-stopped' });
     set({ backend: 'starting' });
 
+    if (INSTALLED) fs.mkdirSync(path.join(DATA_DIR, 'chroma'), { recursive: true });
     if (!(await run(docker, ['image', 'inspect', 'jas-project-api'])).ok) set({ backend: 'first-run' });
     const up = await run(docker, ['compose', '-f', COMPOSE_FILE, 'up', '-d']);
     if (!up.ok) return set({ backend: 'failed', detail: up.output.split('\n').slice(-3).join('\n') });

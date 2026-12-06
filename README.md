@@ -4,6 +4,27 @@ A privacy-preserving personal memory system with semantic retrieval over PDFs. R
 
 Group: Ananya Makwana, Jahnavi Kedia, FNU Shamathmika · Mentor: Gopinath Vinodh.
 
+## Installing the app (macOS)
+
+Build the installer (Apple silicon; add `--x64` to the `dist` script for Intel Macs):
+
+```bash
+cd frontend && npm install && npm run dist   # -> frontend/release/Personal Memory-<version>-arm64.dmg
+```
+
+To install: open the `.dmg` and drag **Personal Memory** to Applications. The
+first launch walks through what's missing:
+
+1. **Docker Desktop** and **Ollama** must be installed (the app links to both).
+   They can't be bundled: Docker Desktop needs its own installer and license.
+2. On first start the app builds the search service image (10–20 minutes, needs internet once).
+3. It offers to download the language model (4.7 GB) with a progress bar.
+
+After that everything runs offline. The installed app keeps its index in
+`~/Library/Application Support/Personal Memory/data`, separate from the repo's `data/`.
+The app isn't code-signed, so on another Mac the first open needs right-click > Open
+(or System Settings > Privacy & Security > Open Anyway).
+
 ## Running the project
 
 **Prerequisites:** Docker Desktop, Ollama running natively with a model pulled.

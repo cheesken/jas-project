@@ -1,3 +1,7 @@
+# Fixed project name: the app finds images as jas-project-* wherever this file lives
+# (the repo, or inside the installed app's Resources folder).
+name: jas-project
+
 services:
   redis:
     image: redis:7-alpine
@@ -9,7 +13,7 @@ services:
     environment:
       - ANONYMIZED_TELEMETRY=False   # no usage data leaves the device (US-NF-01)
     volumes:
-      - ./data/chroma:/chroma/chroma
+      - ${JAS_DATA_DIR:-./data}/chroma:/chroma/chroma
     ports:
       - "8001:8000"
 
@@ -30,7 +34,7 @@ services:
       - PYTHONPATH=/app
       - ANONYMIZED_TELEMETRY=False
     volumes:
-      - ./data:/data
+      - ${JAS_DATA_DIR:-./data}:/data   # the installed app keeps data in ~/Library/Application Support
       - ${HOME}:${HOME}:ro     # User home mounted at same path; lets API read user-picked files
     depends_on:
       - redis
@@ -52,7 +56,7 @@ services:
       - PYTHONPATH=/app
       - ANONYMIZED_TELEMETRY=False
     volumes:
-      - ./data:/data
+      - ${JAS_DATA_DIR:-./data}:/data
       - ${HOME}:${HOME}:ro
     depends_on:
       - redis
