@@ -26,7 +26,7 @@ MAX_NEIGHBORS = 10
 # Multi-hop: entities named in the top results are bridges to documents that
 # don't mention the query's words ("Rohan's sister" -> Kavya Menon -> her note).
 BRIDGE_BOOST = 0.10
-BRIDGE_FROM_TOP = 3        # results whose entities are followed
+BRIDGE_FROM_TOP = 1        # follow entities in the top result only; top 3 pulled loosely related docs into ordinary queries (NDCG 0.852 -> 0.847)
 MAX_BRIDGES = 5
 MAX_BRIDGE_DOCS = 5        # an entity in more docs than this is too common to bridge on
 BRIDGE_TYPES = {"PERSON", "ORG", "GPE"}  # DATE entities ("Tuesday") link unrelated docs

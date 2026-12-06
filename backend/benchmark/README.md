@@ -90,15 +90,18 @@ Results ([memory_500.md](results/memory_500.md)):
 | --- | --- | --- | --- | --- |
 | bm25 | 0.757 | 0.617 | 0.362 | 0.690 |
 | semantic+kg (before) | 0.841 | 0.684 | 0.330 | 0.723 |
-| full | 0.840 | 0.900 | 0.818 | 0.802 |
+| full | 0.844 | 0.900 | 0.818 | 0.787 |
 
-- The new stages cost nothing on the original 50 queries (0.841 vs 0.840).
+- The new stages cost nothing on the original 50 queries (0.841 before, 0.844 after). On the
+  original 500-document benchmark (`retrieval.py`) the full system scores 0.856, as before.
+  Multi-hop bridges follow entities in the top result only: following the top 3 scored 0.802
+  on multi-hop but cost ordinary queries (0.852 -> 0.847 on the original benchmark).
 - Abstention at the default threshold 0.45: 9/10 unanswerable queries get
   "not in your documents"; 5/74 answerable ones are wrongly refused (their
   results are still shown).
 - Answer checking (`services/faithfulness.py`, threshold 0.6) accepts 136/136
   sentences from the retrieved answer, wrongly accepts 1/141 sentences from
-  unrelated documents and 3/25 from same-topic documents that weren't retrieved.
+  unrelated documents and 4/25 from same-topic documents that weren't retrieved.
 
 Known failures and limits:
 
@@ -113,6 +116,9 @@ Known failures and limits:
 - Supported sentences in the answer-checking test are copied from the source,
   which is easier than checking an LLM's paraphrase; `--llm` measures that,
   but needs Ollama.
+- Vector search asks Chroma for at least 100 candidates (`MIN_CANDIDATES`). Its HNSW index
+  is approximate and, asked for a single result, returned a 0.36 match over the true best
+  0.50, which made episodic anchors (and run-to-run numbers) unstable.
 - The base corpus's q33 rent receipt is dated Sep 1 (`PINNED_TIMES`): its text
   says October, but the queries are asked on Sep 30, and "this month" must
   contain it.

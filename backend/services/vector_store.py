@@ -7,6 +7,7 @@ from chromadb.config import Settings
 from parsers.base import Chunk
 
 
+MIN_CANDIDATES = 100
 REQUIRED_METADATA_KEYS = {"source_path", "file_type", "chunk_index", "last_modified"}
 
 
@@ -59,7 +60,10 @@ class VectorStore:
         )
 
     def query(self, vector: List[float], k: int, where: Optional[dict] = None) -> List[dict]:
-        kwargs = {"query_embeddings": [vector], "n_results": k}
+        # HNSW is approximate and searches only as widely as the number of results
+        # asked for: with k=1 it returned a 0.36 match over the true best 0.50.
+        # Asking for at least MIN_CANDIDATES makes it search wider; we keep the top k.
+        kwargs = {"query_embeddings": [vector], "n_results": max(k, MIN_CANDIDATES)}
         if where:
             kwargs["where"] = where
         raw = self._collection.query(**kwargs)
@@ -78,7 +82,7 @@ class VectorStore:
             for i in range(len(ids))
         ]
         results.sort(key=lambda r: r["distance"])
-        return results
+        return results[:k]
 
     def delete(self, source_path: str) -> None:
         self._collection.delete(where={"source_path": source_path})

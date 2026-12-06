@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-05T23:52:35+00:00",
+ "run_at": "2026-12-06T01:40:50+00:00",
  "corpus": {
   "base_size": 500,
   "memory_docs": 62,
@@ -17,21 +17,21 @@
  },
  "timing": {
   "index_seconds": 7.2,
-  "query_seconds": 2.2
+  "query_seconds": 2.4
  },
  "summary": {
   "bm25": {
    "original 50": {
-    "ndcg@10": 0.7565621274995208,
+    "ndcg@10": 0.7567542692489171,
     "p@5": 0.6120000000000003,
     "mrr": 0.8481666666666667,
     "answer_mrr": 0.6335
    },
    "temporal": {
-    "ndcg@10": 0.5803361082234744,
+    "ndcg@10": 0.6172431328663286,
     "p@5": 0.18,
-    "mrr": 0.47000000000000003,
-    "answer_mrr": 0.47000000000000003
+    "mrr": 0.52,
+    "answer_mrr": 0.52
    },
    "episodic": {
     "ndcg@10": 0.3396139735169201,
@@ -126,16 +126,16 @@
   },
   "+multihop": {
    "original 50": {
-    "ndcg@10": 0.8461087350090822,
+    "ndcg@10": 0.8460432459076421,
     "p@5": 0.6640000000000004,
-    "mrr": 0.9557142857142857,
-    "answer_mrr": 0.7411904761904762
+    "mrr": 0.9578571428571427,
+    "answer_mrr": 0.7495238095238096
    },
    "temporal": {
-    "ndcg@10": 0.6243460398677111,
+    "ndcg@10": 0.6470113644643016,
     "p@5": 0.15999999999999998,
-    "mrr": 0.5349999999999999,
-    "answer_mrr": 0.5349999999999999
+    "mrr": 0.5625,
+    "answer_mrr": 0.5625
    },
    "episodic": {
     "ndcg@10": 0.32997784313761075,
@@ -144,18 +144,18 @@
     "answer_mrr": 0.4166666666666667
    },
    "multihop": {
-    "ndcg@10": 0.8017027904303866,
-    "p@5": 0.39999999999999997,
+    "ndcg@10": 0.7868761280015084,
+    "p@5": 0.375,
     "mrr": 0.875,
     "answer_mrr": 0.6041666666666666
    }
   },
   "full": {
    "original 50": {
-    "ndcg@10": 0.8398360474497847,
+    "ndcg@10": 0.8437187569848527,
     "p@5": 0.6560000000000002,
-    "mrr": 0.9457142857142857,
-    "answer_mrr": 0.7411904761904762
+    "mrr": 0.9578571428571427,
+    "answer_mrr": 0.7545238095238096
    },
    "temporal": {
     "ndcg@10": 0.9,
@@ -170,8 +170,8 @@
     "answer_mrr": 0.8333333333333334
    },
    "multihop": {
-    "ndcg@10": 0.8017027904303866,
-    "p@5": 0.39999999999999997,
+    "ndcg@10": 0.7868761280015084,
+    "p@5": 0.375,
     "mrr": 0.875,
     "answer_mrr": 0.6041666666666666
    }
@@ -382,7 +382,7 @@
    "total": 141
   },
   "same_topic": {
-   "judged_supported": 3,
+   "judged_supported": 4,
    "total": 25
   }
  },
@@ -464,14 +464,14 @@
      "top10": [
       "notes/tara_dinner_rec.txt",
       "history:https://www.yelp.com/biz/tacos+arandas-oakland-254",
-      "history:https://www.yelp.com/biz/tacos+arandas-cupertino-267",
-      "history:https://www.yelp.com/biz/saravana+bhavan-redwood+city-239",
-      "notes/note_0047.txt",
-      "history:https://www.yelp.com/biz/tacos+arandas-los+gatos-234",
       "notes/note_0012.txt",
       "notes/coffee_lena.txt",
+      "history:https://www.yelp.com/biz/tacos+arandas-cupertino-267",
       "notes/note_0055.txt",
-      "history:https://www.yelp.com/biz/la+taqueria-oakland-252"
+      "history:https://www.yelp.com/biz/la+taqueria-oakland-252",
+      "notes/note_0056.txt",
+      "history:https://www.yelp.com/biz/saravana+bhavan-redwood+city-239",
+      "notes/note_0043.txt"
      ]
     },
     "full": {
@@ -482,14 +482,14 @@
      "top10": [
       "notes/tara_dinner_rec.txt",
       "history:https://www.yelp.com/biz/tacos+arandas-oakland-254",
-      "history:https://www.yelp.com/biz/tacos+arandas-cupertino-267",
-      "history:https://www.yelp.com/biz/saravana+bhavan-redwood+city-239",
-      "notes/note_0047.txt",
-      "history:https://www.yelp.com/biz/tacos+arandas-los+gatos-234",
       "notes/note_0012.txt",
       "notes/coffee_lena.txt",
+      "history:https://www.yelp.com/biz/tacos+arandas-cupertino-267",
       "notes/note_0055.txt",
-      "history:https://www.yelp.com/biz/la+taqueria-oakland-252"
+      "history:https://www.yelp.com/biz/la+taqueria-oakland-252",
+      "notes/note_0056.txt",
+      "history:https://www.yelp.com/biz/saravana+bhavan-redwood+city-239",
+      "notes/note_0043.txt"
      ]
     }
    }
@@ -511,10 +511,10 @@
       "notes/passport_todo.txt",
       "history:https://www.google.com/search?q=Kaiser+appointment+with+Dr.+Patel",
       "notes/todo_kaiser_appointment_with_dr_patel.txt",
-      "notes/note_0003.txt",
       "notes/note_0035.txt",
+      "notes/note_0003.txt",
       "notes/note_0013.txt",
-      "notes/note_0021.txt"
+      "notes/note_0040.txt"
      ]
     },
     "semantic": {
@@ -586,7 +586,7 @@
       "notes/recruiter_call.txt",
       "notes/note_0048.txt",
       "notes/note_0021.txt",
-      "notes/ahmedabad_flights.txt"
+      "notes/note_0033.txt"
      ]
     },
     "full": {
@@ -604,7 +604,7 @@
       "notes/recruiter_call.txt",
       "notes/note_0048.txt",
       "notes/note_0021.txt",
-      "notes/ahmedabad_flights.txt"
+      "notes/note_0033.txt"
      ]
     }
    }
@@ -681,16 +681,16 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 0.9904,
+     "ndcg@10": 0.9752,
      "p@5": 0.8,
      "mrr": 1.0,
      "answer_mrr": 1.0,
      "top10": [
       "notes/dentist_visit.txt",
-      "emails/reminder_fremont_dental_care_visit.txt",
       "notes/todo_fremont_dental_care_visit.txt",
       "notes/note_0062.txt",
       "history:https://www.fremontdentalcare.com/reviews",
+      "emails/reminder_fremont_dental_care_visit.txt",
       "notes/monstera_care.txt",
       "notes/note_0001.txt",
       "emails/reminder_kitchen_sink_repair.txt",
@@ -699,16 +699,16 @@
      ]
     },
     "full": {
-     "ndcg@10": 0.9904,
+     "ndcg@10": 0.9752,
      "p@5": 0.8,
      "mrr": 1.0,
      "answer_mrr": 1.0,
      "top10": [
       "notes/dentist_visit.txt",
-      "emails/reminder_fremont_dental_care_visit.txt",
       "notes/todo_fremont_dental_care_visit.txt",
       "notes/note_0062.txt",
       "history:https://www.fremontdentalcare.com/reviews",
+      "emails/reminder_fremont_dental_care_visit.txt",
       "notes/monstera_care.txt",
       "notes/note_0001.txt",
       "emails/reminder_kitchen_sink_repair.txt",
@@ -958,8 +958,8 @@
       "emails/stanford_workshop_slides.txt",
       "emails/united_booking.txt",
       "emails/cvs_flu_reminder.txt",
-      "emails/netflix_price.txt",
       "emails/chase_payment_due.txt",
+      "emails/netflix_price.txt",
       "emails/united_confirmation.txt"
      ]
     },
@@ -1028,10 +1028,10 @@
       "notes/todo_tokyo_trip_in_march.txt",
       "emails/arjun_itinerary.txt",
       "notes/arjun_pickup.txt",
-      "emails/united_booking.txt",
       "notes/todo_arjun_s_airport_pickup.txt",
       "emails/email_0084.txt",
       "notes/mom_birthday.txt",
+      "emails/united_booking.txt",
       "emails/reminder_home_wifi_network.txt"
      ]
     },
@@ -1046,10 +1046,10 @@
       "notes/todo_tokyo_trip_in_march.txt",
       "emails/arjun_itinerary.txt",
       "notes/arjun_pickup.txt",
-      "emails/united_booking.txt",
       "notes/todo_arjun_s_airport_pickup.txt",
       "emails/email_0084.txt",
       "notes/mom_birthday.txt",
+      "emails/united_booking.txt",
       "emails/reminder_home_wifi_network.txt"
      ]
     }
@@ -1069,13 +1069,13 @@
       "emails/gym_cancellation.txt",
       "history:https://www.google.com/search?q=24+Hour+Fitness+membership",
       "notes/todo_24_hour_fitness_membership.txt",
-      "docs/doc_0156.pdf",
-      "docs/doc_0204.pdf",
-      "docs/doc_0152.pdf",
       "docs/doc_0154.pdf",
-      "docs/doc_0136.pdf",
-      "docs/doc_0163.pdf",
-      "docs/doc_0116.pdf"
+      "docs/doc_0157.pdf",
+      "docs/doc_0201.pdf",
+      "docs/doc_0143.pdf",
+      "docs/doc_0176.pdf",
+      "docs/doc_0203.pdf",
+      "docs/doc_0128.pdf"
      ]
     },
     "semantic": {
@@ -1260,9 +1260,9 @@
       "notes/lucia_gift.txt",
       "history:https://www.sweetladyjane.example/custom-cakes",
       "emails/reminder_mom_s_birthday_present.txt",
-      "notes/hannah_contact.txt",
       "notes/coffee_lena.txt",
-      "notes/todo_chase_sapphire_card.txt"
+      "notes/todo_chase_sapphire_card.txt",
+      "notes/todo_the_twentieth_wife_book.txt"
      ]
     },
     "full": {
@@ -1278,9 +1278,9 @@
       "notes/lucia_gift.txt",
       "history:https://www.sweetladyjane.example/custom-cakes",
       "emails/reminder_mom_s_birthday_present.txt",
-      "notes/hannah_contact.txt",
       "notes/coffee_lena.txt",
-      "notes/todo_chase_sapphire_card.txt"
+      "notes/todo_chase_sapphire_card.txt",
+      "notes/todo_the_twentieth_wife_book.txt"
      ]
     }
    }
@@ -1357,39 +1357,39 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 0.1391,
-     "p@5": 0.0,
-     "mrr": 0.1429,
+     "ndcg@10": 0.1675,
+     "p@5": 0.2,
+     "mrr": 0.25,
      "answer_mrr": 0.0,
      "top10": [
-      "notes/note_0011.txt",
-      "notes/note_0009.txt",
-      "notes/note_0067.txt",
       "notes/todo_opt_work_authorization.txt",
       "emails/reminder_opt_work_authorization.txt",
       "notes/note_0014.txt",
       "notes/todo_cmpe_295_workbook.txt",
       "notes/note_0010.txt",
+      "notes/note_0011.txt",
       "history:https://www.google.com/search?q=CMPE+295+workbook",
-      "emails/chi_deadline.txt"
+      "emails/chi_deadline.txt",
+      "notes/note_0009.txt",
+      "notes/note_0067.txt"
      ]
     },
     "full": {
-     "ndcg@10": 0.1391,
-     "p@5": 0.0,
-     "mrr": 0.1429,
+     "ndcg@10": 0.1675,
+     "p@5": 0.2,
+     "mrr": 0.25,
      "answer_mrr": 0.0,
      "top10": [
-      "notes/note_0011.txt",
-      "notes/note_0009.txt",
-      "notes/note_0067.txt",
       "notes/todo_opt_work_authorization.txt",
       "emails/reminder_opt_work_authorization.txt",
       "notes/note_0014.txt",
       "notes/todo_cmpe_295_workbook.txt",
       "notes/note_0010.txt",
+      "notes/note_0011.txt",
       "history:https://www.google.com/search?q=CMPE+295+workbook",
-      "emails/chi_deadline.txt"
+      "emails/chi_deadline.txt",
+      "notes/note_0009.txt",
+      "notes/note_0067.txt"
      ]
     }
    }
@@ -1634,7 +1634,7 @@
       "notes/bedroom_measurements.txt",
       "notes/yoga_goals.txt",
       "emails/chase_payment_due.txt",
-      "emails/email_0097.txt"
+      "emails/email_0088.txt"
      ]
     },
     "semantic": {
@@ -1692,15 +1692,15 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 0.4149,
+     "ndcg@10": 0.6577,
      "p@5": 0.2,
-     "mrr": 0.5,
-     "answer_mrr": 0.5,
+     "mrr": 1.0,
+     "answer_mrr": 1.0,
      "top10": [
-      "docs/doc_0116.pdf",
       "emails/stripe_offer.txt",
       "docs/doc_0176.pdf",
       "docs/w2_2025.pdf",
+      "docs/doc_0116.pdf",
       "docs/doc_0156.pdf",
       "docs/doc_0119.pdf",
       "notes/gym_compare.txt",
@@ -1710,15 +1710,15 @@
      ]
     },
     "full": {
-     "ndcg@10": 0.4149,
+     "ndcg@10": 0.6577,
      "p@5": 0.2,
-     "mrr": 0.5,
-     "answer_mrr": 0.5,
+     "mrr": 1.0,
+     "answer_mrr": 1.0,
      "top10": [
-      "docs/doc_0116.pdf",
       "emails/stripe_offer.txt",
       "docs/doc_0176.pdf",
       "docs/w2_2025.pdf",
+      "docs/doc_0116.pdf",
       "docs/doc_0156.pdf",
       "docs/doc_0119.pdf",
       "notes/gym_compare.txt",
@@ -1857,10 +1857,10 @@
       "docs/doc_0131.pdf",
       "docs/doc_0181.pdf",
       "docs/doc_0148.pdf",
-      "docs/doc_0172.pdf",
-      "docs/doc_0174.pdf",
+      "docs/doc_0196.pdf",
+      "docs/doc_0155.pdf",
       "docs/doc_0124.pdf",
-      "docs/doc_0189.pdf"
+      "docs/doc_0197.pdf"
      ]
     },
     "semantic": {
@@ -1918,39 +1918,39 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 1.0,
-     "p@5": 0.8,
+     "ndcg@10": 0.9056,
+     "p@5": 0.6,
      "mrr": 1.0,
      "answer_mrr": 1.0,
      "top10": [
       "notes/book_rec_aditi.txt",
       "history:https://www.goodreads.com/book/show/the-twentieth-wife",
-      "emails/reminder_the_twentieth_wife_book.txt",
       "notes/todo_the_twentieth_wife_book.txt",
       "notes/todo_dune_movie_night.txt",
       "history:https://www.google.com/search?q=literature+review+feedback",
       "notes/tara_dinner_rec.txt",
       "history:https://www.bbc.com/the+Silk+Road-205",
       "notes/todo_literature_review_feedback.txt",
-      "notes/ahmedabad_flights.txt"
+      "notes/ahmedabad_flights.txt",
+      "emails/book_club_sep.txt"
      ]
     },
     "full": {
-     "ndcg@10": 1.0,
-     "p@5": 0.8,
+     "ndcg@10": 0.9056,
+     "p@5": 0.6,
      "mrr": 1.0,
      "answer_mrr": 1.0,
      "top10": [
       "notes/book_rec_aditi.txt",
       "history:https://www.goodreads.com/book/show/the-twentieth-wife",
-      "emails/reminder_the_twentieth_wife_book.txt",
       "notes/todo_the_twentieth_wife_book.txt",
       "notes/todo_dune_movie_night.txt",
       "history:https://www.google.com/search?q=literature+review+feedback",
       "notes/tara_dinner_rec.txt",
       "history:https://www.bbc.com/the+Silk+Road-205",
       "notes/todo_literature_review_feedback.txt",
-      "notes/ahmedabad_flights.txt"
+      "notes/ahmedabad_flights.txt",
+      "emails/book_club_sep.txt"
      ]
     }
    }
@@ -1972,10 +1972,10 @@
       "emails/kaiser_appointment.txt",
       "notes/knee_referral.txt",
       "notes/chi_paper_plan.txt",
-      "notes/committee_sept.txt",
       "notes/committee_june.txt",
-      "notes/note_0003.txt",
-      "notes/note_0035.txt"
+      "notes/committee_sept.txt",
+      "notes/note_0035.txt",
+      "notes/note_0003.txt"
      ]
     },
     "semantic": {
@@ -2087,10 +2087,10 @@
       "docs/doc_0131.pdf",
       "docs/doc_0181.pdf",
       "docs/doc_0148.pdf",
-      "docs/doc_0172.pdf",
-      "docs/doc_0174.pdf",
+      "docs/doc_0196.pdf",
+      "docs/doc_0155.pdf",
       "docs/doc_0124.pdf",
-      "docs/doc_0189.pdf"
+      "docs/doc_0197.pdf"
      ]
     },
     "semantic": {
@@ -2200,8 +2200,8 @@
       "notes/todo_pg_e_electricity_bill.txt",
       "emails/pge_autopay.txt",
       "docs/pge_statement.pdf",
-      "emails/water_june.txt",
       "emails/water_august.txt",
+      "emails/water_june.txt",
       "notes/rent_split.txt"
      ]
     },
@@ -2484,13 +2484,13 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 0.8382,
+     "ndcg@10": 1.0,
      "p@5": 0.8,
      "mrr": 1.0,
-     "answer_mrr": 0.5,
+     "answer_mrr": 1.0,
      "top10": [
-      "history:https://www.google.com/search?q=Pooja+and+Rohan%27s+wedding",
       "emails/pooja_wedding.txt",
+      "history:https://www.google.com/search?q=Pooja+and+Rohan%27s+wedding",
       "notes/todo_pooja_and_rohan_s_wedding.txt",
       "notes/ahmedabad_flights.txt",
       "notes/lucia_wedding.txt",
@@ -2502,13 +2502,13 @@
      ]
     },
     "full": {
-     "ndcg@10": 0.8382,
+     "ndcg@10": 1.0,
      "p@5": 0.8,
      "mrr": 1.0,
-     "answer_mrr": 0.5,
+     "answer_mrr": 1.0,
      "top10": [
-      "history:https://www.google.com/search?q=Pooja+and+Rohan%27s+wedding",
       "emails/pooja_wedding.txt",
+      "history:https://www.google.com/search?q=Pooja+and+Rohan%27s+wedding",
       "notes/todo_pooja_and_rohan_s_wedding.txt",
       "notes/ahmedabad_flights.txt",
       "notes/lucia_wedding.txt",
@@ -2760,12 +2760,12 @@
       "notes/run_club_july.txt",
       "notes/router_reset.txt",
       "emails/sublet_offer.txt",
-      "notes/note_0002.txt",
-      "notes/note_0017.txt",
       "notes/note_0014.txt",
-      "notes/note_0009.txt",
+      "notes/note_0011.txt",
+      "notes/note_0067.txt",
       "notes/note_0050.txt",
-      "notes/note_0067.txt"
+      "notes/note_0007.txt",
+      "notes/note_0009.txt"
      ]
     },
     "semantic": {
@@ -3099,8 +3099,8 @@
       "notes/todo_monstera_plant_care.txt",
       "history:https://www.rei.com/p/water+bottle-229",
       "emails/reminder_monstera_plant_care.txt",
-      "emails/water_june.txt",
       "emails/water_august.txt",
+      "emails/water_june.txt",
       "notes/note_0037.txt",
       "notes/note_0006.txt",
       "emails/landlord_water_heater.txt"
@@ -3119,9 +3119,9 @@
       "emails/water_june.txt",
       "notes/masala_chai.txt",
       "notes/todo_big_basin_hike.txt",
+      "history:https://www.rei.com/p/water+bottle-229",
       "notes/note_0062.txt",
-      "notes/todo_masala_chai.txt",
-      "notes/todo_dal_makhani.txt"
+      "notes/todo_masala_chai.txt"
      ]
     },
     "semantic+kg": {
@@ -3137,9 +3137,9 @@
       "emails/water_june.txt",
       "notes/masala_chai.txt",
       "notes/todo_big_basin_hike.txt",
+      "history:https://www.rei.com/p/water+bottle-229",
       "notes/note_0062.txt",
-      "notes/todo_masala_chai.txt",
-      "notes/todo_dal_makhani.txt"
+      "notes/todo_masala_chai.txt"
      ]
     },
     "+temporal": {
@@ -3155,45 +3155,45 @@
       "emails/water_june.txt",
       "notes/masala_chai.txt",
       "notes/todo_big_basin_hike.txt",
+      "history:https://www.rei.com/p/water+bottle-229",
       "notes/note_0062.txt",
-      "notes/todo_masala_chai.txt",
-      "notes/todo_dal_makhani.txt"
+      "notes/todo_masala_chai.txt"
      ]
     },
     "+multihop": {
-     "ndcg@10": 0.8808,
+     "ndcg@10": 0.8904,
      "p@5": 0.6,
      "mrr": 1.0,
      "answer_mrr": 1.0,
      "top10": [
       "notes/monstera_care.txt",
       "notes/todo_monstera_plant_care.txt",
-      "emails/water_june.txt",
       "emails/water_august.txt",
       "emails/reminder_monstera_plant_care.txt",
+      "emails/water_june.txt",
       "notes/masala_chai.txt",
       "notes/todo_big_basin_hike.txt",
+      "history:https://www.rei.com/p/water+bottle-229",
       "notes/note_0062.txt",
-      "notes/todo_masala_chai.txt",
-      "notes/todo_dal_makhani.txt"
+      "notes/todo_masala_chai.txt"
      ]
     },
     "full": {
-     "ndcg@10": 0.8808,
+     "ndcg@10": 0.8904,
      "p@5": 0.6,
      "mrr": 1.0,
      "answer_mrr": 1.0,
      "top10": [
       "notes/monstera_care.txt",
       "notes/todo_monstera_plant_care.txt",
-      "emails/water_june.txt",
       "emails/water_august.txt",
       "emails/reminder_monstera_plant_care.txt",
+      "emails/water_june.txt",
       "notes/masala_chai.txt",
       "notes/todo_big_basin_hike.txt",
+      "history:https://www.rei.com/p/water+bottle-229",
       "notes/note_0062.txt",
-      "notes/todo_masala_chai.txt",
-      "notes/todo_dal_makhani.txt"
+      "notes/todo_masala_chai.txt"
      ]
     }
    }
@@ -3276,16 +3276,16 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 1.0,
+     "ndcg@10": 0.9904,
      "p@5": 0.8,
      "mrr": 1.0,
      "answer_mrr": 1.0,
      "top10": [
       "emails/chase_payment_due.txt",
       "history:https://www.google.com/search?q=Chase+Sapphire+card",
-      "notes/todo_chase_sapphire_card.txt",
       "notes/chase_points.txt",
       "emails/geico_payment.txt",
+      "notes/todo_chase_sapphire_card.txt",
       "emails/email_0076.txt",
       "emails/email_0098.txt",
       "emails/email_0099.txt",
@@ -3294,16 +3294,16 @@
      ]
     },
     "full": {
-     "ndcg@10": 1.0,
+     "ndcg@10": 0.9904,
      "p@5": 0.8,
      "mrr": 1.0,
      "answer_mrr": 1.0,
      "top10": [
       "emails/chase_payment_due.txt",
       "history:https://www.google.com/search?q=Chase+Sapphire+card",
-      "notes/todo_chase_sapphire_card.txt",
       "notes/chase_points.txt",
       "emails/geico_payment.txt",
+      "notes/todo_chase_sapphire_card.txt",
       "emails/email_0076.txt",
       "emails/email_0098.txt",
       "emails/email_0099.txt",
@@ -3660,7 +3660,7 @@
    "query": "When is the library book due back?",
    "systems": {
     "bm25": {
-     "ndcg@10": 0.9302,
+     "ndcg@10": 0.9398,
      "p@5": 0.6,
      "mrr": 1.0,
      "answer_mrr": 1.0,
@@ -3668,8 +3668,8 @@
       "emails/library_due.txt",
       "notes/civic_service.txt",
       "history:https://www.google.com/search?q=Atomic+Habits+library+loan",
-      "notes/vikram_family.txt",
       "notes/todo_atomic_habits_library_loan.txt",
+      "notes/vikram_family.txt",
       "notes/reading_list.txt",
       "notes/todo_the_twentieth_wife_book.txt",
       "notes/run_club_july.txt",
@@ -3855,13 +3855,13 @@
       "history:https://www.google.com/search?q=literature+review+feedback",
       "notes/todo_literature_review_feedback.txt",
       "emails/advisor_feedback.txt",
-      "docs/cmpe295_syllabus.pdf",
       "history:https://www.yelp.com/biz/ettan-berkeley-245",
       "history:https://www.yelp.com/biz/zareen%27s-berkeley-240",
       "emails/email_0086.txt",
       "notes/note_0050.txt",
       "emails/email_0105.txt",
-      "history:https://www.yelp.com/biz/ettan-campbell-263"
+      "history:https://www.yelp.com/biz/ettan-campbell-263",
+      "notes/note_0009.txt"
      ]
     },
     "full": {
@@ -3873,13 +3873,13 @@
       "history:https://www.google.com/search?q=literature+review+feedback",
       "notes/todo_literature_review_feedback.txt",
       "emails/advisor_feedback.txt",
-      "docs/cmpe295_syllabus.pdf",
       "history:https://www.yelp.com/biz/ettan-berkeley-245",
       "history:https://www.yelp.com/biz/zareen%27s-berkeley-240",
       "emails/email_0086.txt",
       "notes/note_0050.txt",
       "emails/email_0105.txt",
-      "history:https://www.yelp.com/biz/ettan-campbell-263"
+      "history:https://www.yelp.com/biz/ettan-campbell-263",
+      "notes/note_0009.txt"
      ]
     }
    }
@@ -4075,15 +4075,15 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 0.7808,
+     "ndcg@10": 0.7504,
      "p@5": 0.8,
      "mrr": 1.0,
-     "answer_mrr": 0.3333,
+     "answer_mrr": 0.25,
      "top10": [
       "notes/todo_october_rent_payment.txt",
       "history:https://www.google.com/search?q=October+rent+payment",
-      "emails/rent_received.txt",
       "notes/rent_split.txt",
+      "emails/rent_received.txt",
       "docs/lease_agreement.pdf",
       "notes/todo_sunnyvale_apartment_lease.txt",
       "emails/email_0095.txt",
@@ -4093,14 +4093,14 @@
      ]
     },
     "full": {
-     "ndcg@10": 0.4671,
+     "ndcg@10": 0.6342,
      "p@5": 0.4,
-     "mrr": 0.5,
-     "answer_mrr": 0.3333,
+     "mrr": 1.0,
+     "answer_mrr": 0.5,
      "top10": [
-      "docs/lease_agreement.pdf",
       "history:https://www.google.com/search?q=October+rent+payment",
       "emails/rent_received.txt",
+      "docs/lease_agreement.pdf",
       "history:https://www.google.com/search?q=Sunnyvale+apartment+lease",
       "docs/doc_0190.pdf",
       "emails/netflix_price.txt",
@@ -4132,7 +4132,7 @@
       "notes/tara_dinner_rec.txt",
       "emails/gym_cancellation.txt",
       "emails/stripe_offer.txt",
-      "emails/email_0089.txt"
+      "emails/reminder_figma_application.txt"
      ]
     },
     "semantic": {
@@ -4198,13 +4198,13 @@
       "docs/immunization_record.pdf",
       "emails/cvs_flu_reminder.txt",
       "emails/reminder_mom_s_birthday_present.txt",
-      "notes/passport_todo.txt",
       "emails/email_0097.txt",
       "emails/email_0070.txt",
       "notes/todo_dal_makhani.txt",
       "notes/todo_passport_renewal.txt",
       "emails/reminder_2025_w_2_tax_form.txt",
-      "emails/email_0084.txt"
+      "emails/email_0084.txt",
+      "emails/reminder_figma_application.txt"
      ]
     },
     "full": {
@@ -4216,13 +4216,13 @@
       "docs/immunization_record.pdf",
       "emails/cvs_flu_reminder.txt",
       "emails/reminder_mom_s_birthday_present.txt",
-      "notes/passport_todo.txt",
       "emails/email_0097.txt",
       "emails/email_0070.txt",
       "notes/todo_dal_makhani.txt",
       "notes/todo_passport_renewal.txt",
       "emails/reminder_2025_w_2_tax_form.txt",
-      "emails/email_0084.txt"
+      "emails/email_0084.txt",
+      "emails/reminder_figma_application.txt"
      ]
     }
    }
@@ -4305,8 +4305,8 @@
      "answer_mrr": 1.0,
      "top10": [
       "emails/hackathon_registration.txt",
-      "history:https://www.google.com/search?q=SJSU+hackathon",
       "notes/todo_sjsu_hackathon.txt",
+      "history:https://www.google.com/search?q=SJSU+hackathon",
       "notes/hackathon_idea.txt",
       "notes/todo_opt_work_authorization.txt",
       "emails/chi_deadline.txt",
@@ -4323,8 +4323,8 @@
      "answer_mrr": 1.0,
      "top10": [
       "emails/hackathon_registration.txt",
-      "history:https://www.google.com/search?q=SJSU+hackathon",
       "notes/todo_sjsu_hackathon.txt",
+      "history:https://www.google.com/search?q=SJSU+hackathon",
       "notes/hackathon_idea.txt",
       "notes/todo_opt_work_authorization.txt",
       "emails/chi_deadline.txt",
@@ -4581,8 +4581,8 @@
       "notes/hannah_contact.txt",
       "notes/ingrid_contact.txt",
       "docs/applecare_certificate.pdf",
-      "docs/doc_0156.pdf",
-      "docs/doc_0204.pdf"
+      "docs/doc_0154.pdf",
+      "docs/doc_0157.pdf"
      ]
     },
     "semantic": {
@@ -5083,8 +5083,8 @@
      "answer_mrr": 1.0,
      "top10": [
       "history:https://www.ikea.com/us/en/p/malm-bed-frame-high-white",
-      "notes/bedroom_measurements.txt",
       "notes/todo_ikea_bed_frame.txt",
+      "notes/bedroom_measurements.txt",
       "emails/reminder_ikea_bed_frame.txt",
       "history:https://www.sweetladyjane.example/custom-cakes",
       "history:https://www.yelp.com/biz/saravana+bhavan-half+moon+bay-291",
@@ -5101,8 +5101,8 @@
      "answer_mrr": 1.0,
      "top10": [
       "history:https://www.ikea.com/us/en/p/malm-bed-frame-high-white",
-      "notes/bedroom_measurements.txt",
       "notes/todo_ikea_bed_frame.txt",
+      "notes/bedroom_measurements.txt",
       "emails/reminder_ikea_bed_frame.txt",
       "history:https://www.sweetladyjane.example/custom-cakes",
       "history:https://www.yelp.com/biz/saravana+bhavan-half+moon+bay-291",
@@ -5299,39 +5299,39 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 0.796,
+     "ndcg@10": 0.4997,
      "p@5": 0.4,
-     "mrr": 1.0,
-     "answer_mrr": 1.0,
+     "mrr": 0.5,
+     "answer_mrr": 0.5,
      "top10": [
-      "history:https://boards.greenhouse.io/figma/jobs/5123456",
-      "emails/figma_thanks.txt",
       "notes/coffee_arjun.txt",
+      "history:https://boards.greenhouse.io/figma/jobs/5123456",
       "emails/stripe_offer.txt",
       "notes/recruiter_call.txt",
+      "emails/figma_thanks.txt",
       "emails/opt_approved.txt",
       "notes/ds_course.txt",
       "notes/stripe_interview_prep.txt",
       "history:https://www.homedepot.com/p/monitor+arm-299",
-      "notes/team_sync_notes.txt"
+      "emails/workbook_due.txt"
      ]
     },
     "full": {
-     "ndcg@10": 0.796,
+     "ndcg@10": 0.4997,
      "p@5": 0.4,
-     "mrr": 1.0,
-     "answer_mrr": 1.0,
+     "mrr": 0.5,
+     "answer_mrr": 0.5,
      "top10": [
-      "history:https://boards.greenhouse.io/figma/jobs/5123456",
-      "emails/figma_thanks.txt",
       "notes/coffee_arjun.txt",
+      "history:https://boards.greenhouse.io/figma/jobs/5123456",
       "emails/stripe_offer.txt",
       "notes/recruiter_call.txt",
+      "emails/figma_thanks.txt",
       "emails/opt_approved.txt",
       "notes/ds_course.txt",
       "notes/stripe_interview_prep.txt",
       "history:https://www.homedepot.com/p/monitor+arm-299",
-      "notes/team_sync_notes.txt"
+      "emails/workbook_due.txt"
      ]
     }
    }
@@ -5527,9 +5527,9 @@
      "answer_mrr": 1.0,
      "top10": [
       "emails/dmv_appointment.txt",
+      "notes/todo_dmv_road_test.txt",
       "history:https://www.google.com/search?q=DMV+road+test",
       "notes/parallel_parking.txt",
-      "notes/todo_dmv_road_test.txt",
       "emails/opt_approved.txt",
       "emails/parking_citation.txt",
       "notes/stats_lab_section.txt",
@@ -5545,9 +5545,9 @@
      "answer_mrr": 1.0,
      "top10": [
       "emails/dmv_appointment.txt",
+      "notes/todo_dmv_road_test.txt",
       "history:https://www.google.com/search?q=DMV+road+test",
       "notes/parallel_parking.txt",
-      "notes/todo_dmv_road_test.txt",
       "emails/opt_approved.txt",
       "emails/parking_citation.txt",
       "notes/stats_lab_section.txt",
@@ -5576,9 +5576,9 @@
       "emails/second_harvest_volunteer.txt",
       "docs/doc_0190.pdf",
       "docs/mint_receipt.pdf",
-      "docs/doc_0117.pdf",
-      "docs/doc_0188.pdf",
-      "docs/doc_0135.pdf"
+      "docs/doc_0179.pdf",
+      "docs/doc_0118.pdf",
+      "docs/doc_0194.pdf"
      ]
     },
     "semantic": {
@@ -5908,11 +5908,11 @@
       "notes/todo_corepower_yoga_class.txt",
       "notes/yoga_goals.txt",
       "emails/united_booking.txt",
-      "notes/note_0060.txt",
-      "notes/note_0053.txt",
-      "notes/note_0052.txt",
+      "notes/note_0034.txt",
+      "notes/note_0020.txt",
+      "notes/note_0042.txt",
       "notes/note_0046.txt",
-      "notes/note_0042.txt"
+      "notes/note_0052.txt"
      ]
     },
     "semantic": {
@@ -6020,14 +6020,14 @@
      "top10": [
       "notes/oil_change_quote.txt",
       "notes/todo_dal_makhani.txt",
+      "notes/todo_passport_renewal.txt",
       "notes/todo_figma_application.txt",
       "notes/todo_lost_umbrella.txt",
-      "notes/todo_passport_renewal.txt",
       "notes/todo_sjsu_hackathon.txt",
-      "notes/todo_opt_work_authorization.txt",
+      "notes/todo_corepower_yoga_class.txt",
+      "notes/note_0027.txt",
       "notes/todo_second_harvest_donation.txt",
-      "notes/note_0026.txt",
-      "notes/note_0037.txt"
+      "notes/todo_opt_work_authorization.txt"
      ]
     },
     "semantic": {
@@ -6092,14 +6092,14 @@
      "top10": [
       "notes/oil_change_quote.txt",
       "notes/brake_quote.txt",
-      "notes/note_0014.txt",
       "notes/note_0036.txt",
       "history:https://lexfridman.com/andrej-karpathy-2",
       "notes/todo_pg_e_electricity_bill.txt",
       "history:https://www.medium.com/the+Mars+rovers-277",
       "notes/darnell_venmo.txt",
       "notes/todo_trader_joe_s_groceries.txt",
-      "docs/doc_0144.pdf"
+      "docs/doc_0144.pdf",
+      "docs/doc_0179.pdf"
      ]
     },
     "full": {
@@ -6138,11 +6138,11 @@
       "docs/doc_0131.pdf",
       "docs/doc_0181.pdf",
       "docs/doc_0148.pdf",
-      "docs/doc_0172.pdf",
-      "docs/doc_0174.pdf",
+      "docs/doc_0196.pdf",
+      "docs/doc_0155.pdf",
       "docs/doc_0124.pdf",
-      "docs/doc_0189.pdf",
-      "docs/doc_0123.pdf"
+      "docs/doc_0197.pdf",
+      "docs/doc_0168.pdf"
      ]
     },
     "semantic": {
@@ -6241,15 +6241,15 @@
      "answer_mrr": 0.2,
      "top10": [
       "history:https://www.philzcoffee.com/menu",
-      "notes/coffee_lena.txt",
       "notes/todo_siddharth_s_coffee_order.txt",
+      "notes/coffee_lena.txt",
       "emails/reminder_siddharth_s_coffee_order.txt",
       "notes/coffee_arjun.txt",
       "notes/siddharth_coffee.txt",
       "notes/todo_dal_makhani.txt",
+      "notes/todo_passport_renewal.txt",
       "notes/todo_figma_application.txt",
-      "notes/todo_lost_umbrella.txt",
-      "notes/todo_passport_renewal.txt"
+      "notes/todo_lost_umbrella.txt"
      ]
     },
     "semantic": {
@@ -6307,21 +6307,21 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 0.4307,
+     "ndcg@10": 0.6309,
      "p@5": 0.2,
-     "mrr": 0.25,
-     "answer_mrr": 0.25,
+     "mrr": 0.5,
+     "answer_mrr": 0.5,
      "top10": [
       "notes/todo_trader_joe_s_groceries.txt",
-      "emails/reminder_siddharth_s_coffee_order.txt",
-      "notes/todo_siddharth_s_coffee_order.txt",
       "notes/coffee_arjun.txt",
       "notes/todo_lost_umbrella.txt",
       "notes/todo_second_harvest_donation.txt",
+      "emails/reminder_siddharth_s_coffee_order.txt",
       "notes/todo_dal_makhani.txt",
       "notes/note_0026.txt",
       "notes/todo_pg_e_electricity_bill.txt",
-      "notes/note_0037.txt"
+      "notes/note_0037.txt",
+      "notes/note_0039.txt"
      ]
     },
     "full": {
@@ -6350,13 +6350,13 @@
    "query": "water bill from last month",
    "systems": {
     "bm25": {
-     "ndcg@10": 0.6309,
+     "ndcg@10": 1.0,
      "p@5": 0.2,
-     "mrr": 0.5,
-     "answer_mrr": 0.5,
+     "mrr": 1.0,
+     "answer_mrr": 1.0,
      "top10": [
-      "emails/water_june.txt",
       "emails/water_august.txt",
+      "emails/water_june.txt",
       "history:https://www.google.com/search?q=PG%26E+electricity+bill",
       "history:https://www.rei.com/p/water+bottle-229",
       "notes/todo_pg_e_electricity_bill.txt",
@@ -6378,11 +6378,11 @@
       "notes/todo_pg_e_electricity_bill.txt",
       "notes/todo_wells_fargo_checking_account.txt",
       "docs/pge_statement.pdf",
+      "history:https://www.rei.com/p/water+bottle-229",
       "emails/netflix_price.txt",
       "history:https://www.google.com/search?q=October+rent+payment",
       "history:https://www.google.com/search?q=PG%26E+electricity+bill",
-      "notes/todo_october_rent_payment.txt",
-      "notes/rent_split.txt"
+      "notes/todo_october_rent_payment.txt"
      ]
     },
     "semantic+kg": {
@@ -6400,7 +6400,7 @@
       "history:https://www.google.com/search?q=October+rent+payment",
       "notes/todo_october_rent_payment.txt",
       "emails/geico_payment.txt",
-      "emails/rent_received.txt"
+      "history:https://www.rei.com/p/water+bottle-229"
      ]
     },
     "+temporal": {
@@ -6429,14 +6429,14 @@
      "top10": [
       "emails/water_june.txt",
       "emails/water_august.txt",
-      "history:https://www.google.com/search?q=PG%26E+electricity+bill",
       "notes/todo_pg_e_electricity_bill.txt",
       "docs/pge_statement.pdf",
       "emails/netflix_price.txt",
       "notes/todo_wells_fargo_checking_account.txt",
       "history:https://www.google.com/search?q=October+rent+payment",
       "notes/todo_october_rent_payment.txt",
-      "emails/geico_payment.txt"
+      "emails/geico_payment.txt",
+      "history:https://www.rei.com/p/water+bottle-229"
      ]
     },
     "full": {
@@ -6472,8 +6472,8 @@
      "top10": [
       "notes/run_club_sept.txt",
       "notes/run_club_july.txt",
-      "history:https://www.homedepot.com/p/running+shoes-244",
       "history:https://www.bestbuy.com/p/running+shoes-294",
+      "history:https://www.homedepot.com/p/running+shoes-244",
       "notes/note_0037.txt",
       "notes/note_0001.txt",
       "notes/note_0062.txt",
@@ -6561,9 +6561,9 @@
      "answer_mrr": 1.0,
      "top10": [
       "notes/run_club_july.txt",
+      "docs/doc_0204.pdf",
       "docs/doc_0183.pdf",
       "docs/doc_0165.pdf",
-      "docs/doc_0204.pdf",
       "docs/doc_0140.pdf",
       "notes/note_0012.txt",
       "notes/note_0067.txt",
@@ -6580,21 +6580,21 @@
    "query": "committee meeting notes this month",
    "systems": {
     "bm25": {
-     "ndcg@10": 1.0,
+     "ndcg@10": 0.6309,
      "p@5": 0.2,
-     "mrr": 1.0,
-     "answer_mrr": 1.0,
+     "mrr": 0.5,
+     "answer_mrr": 0.5,
      "top10": [
-      "notes/committee_sept.txt",
       "notes/committee_june.txt",
-      "notes/note_0002.txt",
-      "notes/note_0017.txt",
+      "notes/committee_sept.txt",
       "notes/note_0014.txt",
-      "notes/note_0009.txt",
-      "notes/note_0050.txt",
+      "notes/note_0011.txt",
       "notes/note_0067.txt",
+      "notes/note_0050.txt",
       "notes/note_0007.txt",
-      "notes/note_0011.txt"
+      "notes/note_0009.txt",
+      "notes/note_0017.txt",
+      "notes/note_0002.txt"
      ]
     },
     "semantic": {
@@ -6695,13 +6695,13 @@
    "query": "flights I searched in the past 3 days",
    "systems": {
     "bm25": {
-     "ndcg@10": 0.6309,
+     "ndcg@10": 1.0,
      "p@5": 0.2,
-     "mrr": 0.5,
-     "answer_mrr": 0.5,
+     "mrr": 1.0,
+     "answer_mrr": 1.0,
      "top10": [
-      "history:https://www.kayak.example/flights/SJC-PDX",
       "history:https://www.kayak.example/flights/SJC-AUS",
+      "history:https://www.kayak.example/flights/SJC-PDX",
       "notes/ahmedabad_flights.txt",
       "notes/yosemite_plan.txt",
       "docs/doc_0192.pdf",
@@ -6767,21 +6767,21 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 0.2891,
+     "ndcg@10": 0.3155,
      "p@5": 0.0,
-     "mrr": 0.1,
-     "answer_mrr": 0.1,
+     "mrr": 0.125,
+     "answer_mrr": 0.125,
      "top10": [
-      "emails/united_booking.txt",
       "emails/arjun_itinerary.txt",
       "emails/united_confirmation.txt",
-      "notes/todo_tokyo_trip_in_march.txt",
+      "emails/united_booking.txt",
       "history:https://www.google.com/search?q=Arjun%27s+airport+pickup",
-      "emails/reminder_tokyo_trip_in_march.txt",
       "history:https://www.kayak.example/flights/SJC-PDX",
       "notes/todo_arjun_s_airport_pickup.txt",
       "notes/arjun_pickup.txt",
-      "history:https://www.kayak.example/flights/SJC-AUS"
+      "history:https://www.kayak.example/flights/SJC-AUS",
+      "history:https://www.arijitsinghlive.com/tour",
+      "notes/vikram_family.txt"
      ]
     },
     "full": {
@@ -6890,13 +6890,13 @@
       "notes/packing_sep26.txt",
       "notes/packing_sep16.txt",
       "notes/todo_trader_joe_s_groceries.txt",
-      "history:https://www.traderjoes.com/home/products/category/new",
-      "emails/reminder_trader_joe_s_groceries.txt",
       "notes/todo_second_harvest_donation.txt",
       "notes/todo_lost_umbrella.txt",
       "emails/second_harvest_volunteer.txt",
       "notes/note_0049.txt",
-      "emails/email_0100.txt"
+      "emails/email_0100.txt",
+      "notes/note_0051.txt",
+      "docs/doc_0190.pdf"
      ]
     },
     "full": {
@@ -6995,9 +6995,9 @@
      "top10": [
       "notes/cabin_tahoe.txt",
       "notes/cabin_mendocino.txt",
+      "docs/doc_0201.pdf",
       "docs/doc_0129.pdf",
       "docs/doc_0154.pdf",
-      "docs/doc_0201.pdf",
       "emails/email_0073.txt",
       "docs/doc_0190.pdf",
       "emails/reminder_apartment_hunting_in_santa_clara.txt",
@@ -7149,9 +7149,9 @@
       "notes/dentist_visit.txt",
       "notes/arjun_pickup.txt",
       "notes/todo_masala_chai.txt",
-      "notes/todo_october_rent_payment.txt",
       "notes/todo_tokyo_trip_in_march.txt",
-      "notes/todo_sjsu_parking_permit.txt"
+      "notes/todo_arijit_singh_concert.txt",
+      "notes/todo_october_rent_payment.txt"
      ]
     },
     "semantic": {
@@ -7245,12 +7245,12 @@
       "notes/hannah_contact.txt",
       "notes/patel_questions.txt",
       "notes/yosemite_plan.txt",
+      "notes/note_0027.txt",
       "notes/note_0026.txt",
       "notes/note_0037.txt",
-      "notes/note_0027.txt",
       "notes/note_0001.txt",
       "notes/note_0039.txt",
-      "notes/note_0049.txt"
+      "notes/note_0062.txt"
      ]
     },
     "semantic": {
@@ -7306,12 +7306,12 @@
      "answer_mrr": 0.0,
      "top10": [
       "notes/recruiter_call.txt",
-      "notes/note_0045.txt",
-      "notes/note_0067.txt",
       "notes/note_0002.txt",
       "history:https://egov.uscis.gov/casestatus/landing.do",
+      "notes/note_0045.txt",
       "notes/note_0007.txt",
       "notes/note_0014.txt",
+      "notes/note_0067.txt",
       "notes/note_0011.txt",
       "notes/note_0044.txt",
       "notes/note_0051.txt"
@@ -7344,12 +7344,12 @@
       "notes/mom_birthday_plan.txt",
       "notes/hannah_gift.txt",
       "notes/todo_mom_s_birthday_present.txt",
-      "notes/note_0016.txt",
-      "notes/note_0008.txt",
-      "notes/note_0061.txt",
       "notes/note_0032.txt",
       "notes/note_0066.txt",
-      "notes/note_0058.txt"
+      "notes/note_0058.txt",
+      "notes/note_0016.txt",
+      "notes/note_0008.txt",
+      "notes/note_0061.txt"
      ]
     },
     "semantic": {
@@ -7447,10 +7447,10 @@
       "notes/chase_points.txt",
       "notes/passport_todo.txt",
       "notes/todo_immunization_record.txt",
+      "notes/todo_noosh_noshery_dinner.txt",
+      "notes/todo_sunnyvale_apartment_lease.txt",
       "notes/todo_macbook_pro_applecare.txt",
-      "notes/todo_chi_2027_submission.txt",
-      "notes/todo_literature_review_feedback.txt",
-      "notes/todo_noosh_noshery_dinner.txt"
+      "notes/todo_geico_auto_policy.txt"
      ]
     },
     "semantic": {
@@ -7743,7 +7743,7 @@
       "notes/kabir_venmo.txt",
       "notes/note_0025.txt",
       "notes/note_0005.txt",
-      "notes/note_0029.txt"
+      "notes/note_0004.txt"
      ]
     },
     "semantic": {
@@ -7857,8 +7857,8 @@
       "notes/kabir_venmo.txt",
       "notes/note_0025.txt",
       "notes/note_0005.txt",
-      "notes/note_0029.txt",
-      "notes/note_0004.txt"
+      "notes/note_0004.txt",
+      "notes/note_0029.txt"
      ]
     },
     "semantic": {
@@ -7924,13 +7924,13 @@
       "notes/felix_workshop.txt",
       "notes/sameer_work.txt",
       "notes/neha_workshop.txt",
-      "emails/advisor_feedback.txt",
       "docs/cmpe295_syllabus.pdf",
       "notes/coffee_arjun.txt",
-      "emails/workbook_due.txt",
       "emails/email_0087.txt",
       "notes/note_0067.txt",
-      "notes/ds_course.txt"
+      "notes/ds_course.txt",
+      "emails/stanford_workshop_slides.txt",
+      "emails/email_0113.txt"
      ]
     },
     "full": {
@@ -7942,13 +7942,13 @@
       "notes/felix_workshop.txt",
       "notes/sameer_work.txt",
       "notes/neha_workshop.txt",
-      "emails/advisor_feedback.txt",
       "docs/cmpe295_syllabus.pdf",
       "notes/coffee_arjun.txt",
-      "emails/workbook_due.txt",
       "emails/email_0087.txt",
       "notes/note_0067.txt",
-      "notes/ds_course.txt"
+      "notes/ds_course.txt",
+      "emails/stanford_workshop_slides.txt",
+      "emails/email_0113.txt"
      ]
     }
    }
@@ -7970,8 +7970,8 @@
       "notes/shoulder_exercises.txt",
       "notes/todo_kaiser_appointment_with_dr_patel.txt",
       "notes/patel_questions.txt",
-      "notes/committee_sept.txt",
       "notes/committee_june.txt",
+      "notes/committee_sept.txt",
       "notes/dentist_visit.txt",
       "docs/lease_agreement.pdf"
      ]
@@ -8086,9 +8086,9 @@
       "history:https://www.costco.com/p/phone+case-247",
       "history:https://www.costco.com/p/phone+case-281",
       "docs/mint_receipt.pdf",
-      "docs/doc_0193.pdf",
       "docs/doc_0198.pdf",
-      "docs/doc_0160.pdf"
+      "docs/doc_0160.pdf",
+      "docs/doc_0193.pdf"
      ]
     },
     "semantic": {
@@ -8200,8 +8200,8 @@
       "notes/kabir_venmo.txt",
       "notes/note_0025.txt",
       "notes/note_0005.txt",
-      "notes/note_0029.txt",
       "notes/note_0004.txt",
+      "notes/note_0029.txt",
       "notes/note_0056.txt",
       "notes/sameer_work.txt"
      ]
@@ -8261,39 +8261,39 @@
      ]
     },
     "+multihop": {
-     "ndcg@10": 0.6399,
-     "p@5": 0.4,
+     "ndcg@10": 0.5213,
+     "p@5": 0.2,
      "mrr": 0.5,
      "answer_mrr": 0.5,
      "top10": [
       "notes/coffee_arjun.txt",
       "emails/lumen_internships.txt",
       "emails/nimbus_internships.txt",
-      "docs/keynote_notes.pdf",
       "emails/email_0087.txt",
       "notes/recruiter_call.txt",
       "notes/note_0017.txt",
       "notes/felix_workshop.txt",
       "notes/note_0014.txt",
-      "history:https://boards.greenhouse.io/figma/jobs/5123456"
+      "history:https://boards.greenhouse.io/figma/jobs/5123456",
+      "emails/email_0113.txt"
      ]
     },
     "full": {
-     "ndcg@10": 0.6399,
-     "p@5": 0.4,
+     "ndcg@10": 0.5213,
+     "p@5": 0.2,
      "mrr": 0.5,
      "answer_mrr": 0.5,
      "top10": [
       "notes/coffee_arjun.txt",
       "emails/lumen_internships.txt",
       "emails/nimbus_internships.txt",
-      "docs/keynote_notes.pdf",
       "emails/email_0087.txt",
       "notes/recruiter_call.txt",
       "notes/note_0017.txt",
       "notes/felix_workshop.txt",
       "notes/note_0014.txt",
-      "history:https://boards.greenhouse.io/figma/jobs/5123456"
+      "history:https://boards.greenhouse.io/figma/jobs/5123456",
+      "emails/email_0113.txt"
      ]
     }
    }
@@ -8383,10 +8383,10 @@
       "notes/todo_mom_s_birthday_present.txt",
       "notes/todo_the_twentieth_wife_book.txt",
       "history:https://www.sweetladyjane.example/custom-cakes",
-      "notes/hannah_contact.txt",
       "notes/mom_birthday_plan.txt",
       "notes/coffee_lena.txt",
-      "emails/reminder_the_twentieth_wife_book.txt"
+      "emails/reminder_the_twentieth_wife_book.txt",
+      "notes/mom_birthday.txt"
      ]
     },
     "full": {
@@ -8401,10 +8401,10 @@
       "notes/todo_mom_s_birthday_present.txt",
       "notes/todo_the_twentieth_wife_book.txt",
       "history:https://www.sweetladyjane.example/custom-cakes",
-      "notes/hannah_contact.txt",
       "notes/mom_birthday_plan.txt",
       "notes/coffee_lena.txt",
-      "emails/reminder_the_twentieth_wife_book.txt"
+      "emails/reminder_the_twentieth_wife_book.txt",
+      "notes/mom_birthday.txt"
      ]
     }
    }
@@ -8544,7 +8544,7 @@
       "docs/doc_0153.pdf",
       "docs/doc_0142.pdf",
       "docs/doc_0137.pdf",
-      "docs/doc_0192.pdf"
+      "docs/doc_0126.pdf"
      ]
     },
     "semantic": {
@@ -8615,8 +8615,8 @@
       "notes/recruiter_call.txt",
       "notes/note_0010.txt",
       "emails/team_sync_invite.txt",
-      "notes/note_0067.txt",
-      "emails/library_due.txt"
+      "emails/library_due.txt",
+      "emails/chi_deadline.txt"
      ]
     },
     "full": {
@@ -8633,8 +8633,8 @@
       "notes/recruiter_call.txt",
       "notes/note_0010.txt",
       "emails/team_sync_invite.txt",
-      "notes/note_0067.txt",
-      "emails/library_due.txt"
+      "emails/library_due.txt",
+      "emails/chi_deadline.txt"
      ]
     }
    }
