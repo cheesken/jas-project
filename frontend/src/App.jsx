@@ -80,6 +80,8 @@ export default function App() {
 
   return (
     <div style={styles.app}>
+      {/* The graph screen's toolbar sits at the top, so it is the drag handle there instead. */}
+      <div className="drag-strip" hidden={onboarded && tab === 'graph'} />
       {!onboarded ? (
         <OnboardingScreen onFinish={finishOnboarding} showToast={showToast} />
       ) : (

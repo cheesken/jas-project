@@ -20,6 +20,8 @@ export default function KnowledgeGraphScreen() {
   const svgRef       = useRef(null);
   const containerRef = useRef(null);
   const simRef       = useRef(null);
+  const zoomRef      = useRef(null);
+  const nodesRef     = useRef([]);
 
   const [graphData,      setGraphData]      = useState(null);
   const [loading,        setLoading]        = useState(true);
@@ -102,9 +104,10 @@ export default function KnowledgeGraphScreen() {
 
     const g = svg.append('g');
 
-    svg.call(
-      d3.zoom().scaleExtent([0.05, 4]).on('zoom', (e) => g.attr('transform', e.transform)),
-    );
+    const zoom = d3.zoom().scaleExtent([0.05, 4]).on('zoom', (e) => g.attr('transform', e.transform));
+    svg.call(zoom);
+    zoomRef.current = zoom;
+    nodesRef.current = filteredNodes;
 
     const maxCo = Math.max(1, ...filteredEdges.map((e) => e.co_occurrence_count || 1));
 
@@ -195,7 +198,20 @@ export default function KnowledgeGraphScreen() {
     );
   }, [highlightedIds]);
 
+  // Pan and zoom so the node sits in the middle of the graph area.
+  const zoomTo = (entityId) => {
+    const d = nodesRef.current.find((n) => n.entity_id === entityId);
+    if (!d || !zoomRef.current || !containerRef.current) return; // hidden by a filter
+    const { width, height } = containerRef.current.getBoundingClientRect();
+    d3.select(svgRef.current).transition().duration(750).call(
+      zoomRef.current.transform,
+      d3.zoomIdentity.translate(width / 2, height / 2).scale(2).translate(-d.x, -d.y),
+    );
+  };
+
   const jumpToEntity = (entityId) => {
+    // Zoom after the details panel opens, so the graph area has its final width.
+    setTimeout(() => zoomTo(entityId), 50);
     setSelectedId(entityId);
     setSearchQuery('');
     setSearchResults([]);
@@ -218,7 +234,7 @@ export default function KnowledgeGraphScreen() {
     <div data-testid="graph-screen" style={{ flex: 1, display: 'flex', flexDirection: 'column', backgroundColor: COLORS.page, minHeight: 0, overflow: 'hidden', fontFamily: FONT }}>
 
       {/* ── Toolbar ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderBottom: `1px solid ${COLORS.border}`, backgroundColor: COLORS.sidebar, flexShrink: 0, flexWrap: 'wrap' }}>
+      <div className="drag-region" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderBottom: `1px solid ${COLORS.border}`, backgroundColor: COLORS.sidebar, flexShrink: 0, flexWrap: 'wrap' }}>
         {/* Search with results dropdown */}
         <div style={{ flex: 1, minWidth: '140px', position: 'relative' }}>
           <input
@@ -226,6 +242,7 @@ export default function KnowledgeGraphScreen() {
             placeholder="Search entities…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter' && searchResults.length) jumpToEntity(searchResults[0].entity_id); }}
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
             style={{ width: '100%', boxSizing: 'border-box', padding: '5px 10px', borderRadius: '6px', border: `1px solid ${COLORS.border}`, fontSize: '13px', fontFamily: FONT, backgroundColor: COLORS.card, color: COLORS.text, outline: 'none' }}

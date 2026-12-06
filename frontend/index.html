@@ -6,6 +6,10 @@
     <title>Personal Memory</title>
     <style>
       html, body, #root { margin: 0; height: 100%; overflow: hidden; }
+      /* The title bar is hidden, so these areas move the window. Controls inside stay clickable. */
+      .drag-strip { position: fixed; top: 0; left: 0; right: 0; height: 28px; z-index: 1000; -webkit-app-region: drag; }
+      .drag-region { -webkit-app-region: drag; }
+      .drag-region input, .drag-region button, .drag-region select, .drag-region label { -webkit-app-region: no-drag; }
     </style>
   </head>
   <body>
