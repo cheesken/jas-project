@@ -1,13 +1,13 @@
 import json
 import logging
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from typing import List, Optional
 
-from services import faithfulness
-from services.query import Retrieval, retrieve, count, get_embedder
+from services.query import Retrieval, retrieve, count
 from services.ollama import OllamaService, OllamaUnavailableError, OllamaTimeoutError
 
 logger = logging.getLogger(__name__)
@@ -37,8 +37,6 @@ class QueryResponse(BaseModel):
     interpretation: Optional[str] = None
     # Knowledge-graph links that connect the shown results.
     connections: List[str] = []
-    # Per-sentence support check of the answer (see services.faithfulness).
-    verification: Optional[dict] = None
 
 
 def _day(dt: datetime, year: bool = False) -> str:
@@ -53,12 +51,20 @@ def interpretation(r: Retrieval) -> Optional[str]:
         if r.anchor is None:
             return f"Couldn't find when you {r.scope.anchor}."
         at = datetime.fromisoformat(r.anchor.last_modified).astimezone()
-        return (f"Showing what you were doing {r.scope.relation} you {r.scope.anchor} "
-                f"(matched \"{r.anchor.file_name}\", {_day(at, True)} {at:%I:%M %p}).")
+        return f"Showing what you were doing {r.scope.label} on {_day(at)}."
     start, end = r.window
     last = end - timedelta(seconds=1)
     span = _day(start, True) if start.date() == last.date() else f"{_day(start)} – {_day(last, True)}"
     return f"Limited to {r.scope.label} ({span})."
+
+
+def _now(tz: Optional[str]) -> datetime:
+    """The user's current time. The API runs in a UTC container, so "yesterday"
+    must be worked out in the time zone the app sends, not the server's."""
+    try:
+        return datetime.now(ZoneInfo(tz)) if tz else datetime.now().astimezone()
+    except (KeyError, ValueError):  # unknown zone name
+        return datetime.now().astimezone()
 
 
 def _results_payload(r: Retrieval) -> List[dict]:
@@ -75,20 +81,11 @@ def _llm_inputs(r: Retrieval):
     return [x.content for x in r.results[:CONTEXT_CHUNKS]], notes
 
 
-def _verify(answer: str, excerpts: List[str]) -> Optional[dict]:
-    if not faithfulness.claims(answer):
-        return None
-    try:
-        return faithfulness.verify(answer, excerpts, get_embedder())
-    except Exception:
-        logger.exception("Answer verification failed")
-        return None
-
-
 @router.get("/query", response_model=QueryResponse)
 def get_query(
     q: str = Query(..., min_length=1),
     top_k: int = Query(10, ge=1, le=50),
+    tz: Optional[str] = Query(None, description="IANA time zone, e.g. America/Los_Angeles"),
 ):
     # Detect empty DB. Uses the services.query singleton — do NOT instantiate
     # VectorStore() here directly; that would create a redundant ChromaDB PersistentClient.
@@ -97,7 +94,7 @@ def get_query(
 
     # Whitespace-only queries pass Pydantic's min_length=1 but are rejected by QueryService.
     try:
-        r = retrieve(query=q, k=top_k)
+        r = retrieve(query=q, k=top_k, now=_now(tz))
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
 
@@ -114,7 +111,7 @@ def get_query(
         logger.exception("Ollama call failed; falling back to results-only response")
         return QueryResponse(**base, response=LLM_DOWN)
 
-    return QueryResponse(**base, response=answer, verification=_verify(answer, excerpts))
+    return QueryResponse(**base, response=answer)
 
 
 def _event(payload: dict) -> str:
@@ -125,6 +122,7 @@ def _event(payload: dict) -> str:
 def stream_query(
     q: str = Query(..., min_length=1),
     top_k: int = Query(10, ge=1, le=50),
+    tz: Optional[str] = Query(None, description="IANA time zone, e.g. America/Los_Angeles"),
 ):
     def event_stream():
         if count() == 0:
@@ -132,7 +130,7 @@ def stream_query(
             return
 
         try:
-            r = retrieve(query=q, k=top_k)
+            r = retrieve(query=q, k=top_k, now=_now(tz))
         except ValueError as e:
             yield _event({"type": "error", "message": str(e)})
             return
@@ -146,19 +144,13 @@ def stream_query(
             return
 
         excerpts, notes = _llm_inputs(r)
-        answer = []
         try:
             for token in OllamaService().generate_stream(query=q, context_chunks=excerpts, notes=notes):
-                answer.append(token)
                 yield _event({"type": "token", "token": token})
         except (OllamaUnavailableError, OllamaTimeoutError):
             logger.exception("Ollama streaming failed")
             yield _event({"type": "token", "token": LLM_DOWN})
-            answer = []
 
-        verification = _verify("".join(answer), excerpts) if answer else None
-        if verification:
-            yield _event({"type": "verification", "verification": verification})
         yield _event({"type": "done"})
 
     return StreamingResponse(

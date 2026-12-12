@@ -9,6 +9,7 @@ const styles = {
     fontFamily: "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif",
     color: '#1F1B16',
     boxSizing: 'border-box',
+    minWidth: 0,
   },
   header: {
     display: 'flex',
@@ -30,7 +31,7 @@ const styles = {
     fontWeight: 600,
     color: '#1F1B16',
     margin: '0 0 6px 0',
-    wordBreak: 'break-word',
+    overflowWrap: 'anywhere',
   },
   excerpt: {
     fontSize: '14px',
@@ -41,6 +42,9 @@ const styles = {
     WebkitBoxOrient: 'vertical',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
+    // Long URLs with no spaces (login redirects) must wrap, or the card
+    // stretches past the window and drags the answer box with it.
+    overflowWrap: 'anywhere',
   },
   date: {
     fontSize: '12px',

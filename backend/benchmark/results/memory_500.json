@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-06T01:40:50+00:00",
+ "run_at": "2026-12-07T02:31:59+00:00",
  "corpus": {
   "base_size": 500,
   "memory_docs": 62,
@@ -16,13 +16,13 @@
   }
  },
  "timing": {
-  "index_seconds": 7.2,
+  "index_seconds": 7.7,
   "query_seconds": 2.4
  },
  "summary": {
   "bm25": {
    "original 50": {
-    "ndcg@10": 0.7567542692489171,
+    "ndcg@10": 0.7565621274995208,
     "p@5": 0.6120000000000003,
     "mrr": 0.8481666666666667,
     "answer_mrr": 0.6335
@@ -182,17 +182,17 @@
    "threshold": 0.45,
    "abstained_unanswerable": 9,
    "of_unanswerable": 10,
-   "abstained_answerable": 5,
+   "abstained_answerable": 3,
    "of_answerable": 74,
-   "balanced_accuracy": 0.916
+   "balanced_accuracy": 0.93
   },
   "best": {
    "threshold": 0.5,
    "abstained_unanswerable": 10,
    "of_unanswerable": 10,
-   "abstained_answerable": 12,
+   "abstained_answerable": 6,
    "of_answerable": 74,
-   "balanced_accuracy": 0.919
+   "balanced_accuracy": 0.959
   },
   "sweep": [
    {
@@ -223,65 +223,65 @@
     "threshold": 0.35,
     "abstained_unanswerable": 3,
     "of_unanswerable": 10,
-    "abstained_answerable": 2,
+    "abstained_answerable": 1,
     "of_answerable": 74,
-    "balanced_accuracy": 0.636
+    "balanced_accuracy": 0.643
    },
    {
     "threshold": 0.4,
     "abstained_unanswerable": 7,
     "of_unanswerable": 10,
-    "abstained_answerable": 2,
+    "abstained_answerable": 1,
     "of_answerable": 74,
-    "balanced_accuracy": 0.836
+    "balanced_accuracy": 0.843
    },
    {
     "threshold": 0.45,
     "abstained_unanswerable": 9,
     "of_unanswerable": 10,
-    "abstained_answerable": 5,
+    "abstained_answerable": 3,
     "of_answerable": 74,
-    "balanced_accuracy": 0.916
+    "balanced_accuracy": 0.93
    },
    {
     "threshold": 0.5,
     "abstained_unanswerable": 10,
     "of_unanswerable": 10,
-    "abstained_answerable": 12,
+    "abstained_answerable": 6,
     "of_answerable": 74,
-    "balanced_accuracy": 0.919
+    "balanced_accuracy": 0.959
    },
    {
     "threshold": 0.55,
     "abstained_unanswerable": 10,
     "of_unanswerable": 10,
-    "abstained_answerable": 17,
+    "abstained_answerable": 8,
     "of_answerable": 74,
-    "balanced_accuracy": 0.885
+    "balanced_accuracy": 0.946
    },
    {
     "threshold": 0.6,
     "abstained_unanswerable": 10,
     "of_unanswerable": 10,
-    "abstained_answerable": 21,
+    "abstained_answerable": 8,
     "of_answerable": 74,
-    "balanced_accuracy": 0.858
+    "balanced_accuracy": 0.946
    },
    {
     "threshold": 0.65,
     "abstained_unanswerable": 10,
     "of_unanswerable": 10,
-    "abstained_answerable": 26,
+    "abstained_answerable": 10,
     "of_answerable": 74,
-    "balanced_accuracy": 0.824
+    "balanced_accuracy": 0.932
    },
    {
     "threshold": 0.7,
     "abstained_unanswerable": 10,
     "of_unanswerable": 10,
-    "abstained_answerable": 27,
+    "abstained_answerable": 10,
     "of_answerable": 74,
-    "balanced_accuracy": 0.818
+    "balanced_accuracy": 0.932
    }
   ],
   "top_similarity": {
@@ -372,17 +372,17 @@
   }
  },
  "verification": {
-  "threshold": 0.6,
+  "threshold": 0.4,
   "supported": {
    "judged_supported": 136,
    "total": 136
   },
   "unrelated": {
-   "judged_supported": 1,
+   "judged_supported": 6,
    "total": 141
   },
   "same_topic": {
-   "judged_supported": 4,
+   "judged_supported": 5,
    "total": 25
   }
  },
@@ -513,8 +513,8 @@
       "notes/todo_kaiser_appointment_with_dr_patel.txt",
       "notes/note_0035.txt",
       "notes/note_0003.txt",
-      "notes/note_0013.txt",
-      "notes/note_0040.txt"
+      "notes/note_0038.txt",
+      "notes/note_0015.txt"
      ]
     },
     "semantic": {
@@ -958,8 +958,8 @@
       "emails/stanford_workshop_slides.txt",
       "emails/united_booking.txt",
       "emails/cvs_flu_reminder.txt",
-      "emails/chase_payment_due.txt",
       "emails/netflix_price.txt",
+      "emails/chase_payment_due.txt",
       "emails/united_confirmation.txt"
      ]
     },
@@ -1069,13 +1069,13 @@
       "emails/gym_cancellation.txt",
       "history:https://www.google.com/search?q=24+Hour+Fitness+membership",
       "notes/todo_24_hour_fitness_membership.txt",
-      "docs/doc_0154.pdf",
-      "docs/doc_0157.pdf",
-      "docs/doc_0201.pdf",
       "docs/doc_0143.pdf",
+      "docs/doc_0183.pdf",
       "docs/doc_0176.pdf",
-      "docs/doc_0203.pdf",
-      "docs/doc_0128.pdf"
+      "docs/doc_0201.pdf",
+      "docs/doc_0156.pdf",
+      "docs/doc_0129.pdf",
+      "docs/doc_0152.pdf"
      ]
     },
     "semantic": {
@@ -1634,7 +1634,7 @@
       "notes/bedroom_measurements.txt",
       "notes/yoga_goals.txt",
       "emails/chase_payment_due.txt",
-      "emails/email_0088.txt"
+      "emails/email_0097.txt"
      ]
     },
     "semantic": {
@@ -1854,13 +1854,13 @@
       "emails/stanford_workshop_slides.txt",
       "notes/book_rec_aditi.txt",
       "notes/committee_june.txt",
-      "docs/doc_0131.pdf",
-      "docs/doc_0181.pdf",
       "docs/doc_0148.pdf",
+      "docs/doc_0181.pdf",
+      "docs/doc_0131.pdf",
+      "docs/doc_0158.pdf",
       "docs/doc_0196.pdf",
-      "docs/doc_0155.pdf",
-      "docs/doc_0124.pdf",
-      "docs/doc_0197.pdf"
+      "docs/doc_0122.pdf",
+      "docs/doc_0159.pdf"
      ]
     },
     "semantic": {
@@ -2084,13 +2084,13 @@
       "notes/lucia_wedding.txt",
       "emails/pooja_wedding.txt",
       "emails/advisor_feedback.txt",
-      "docs/doc_0131.pdf",
-      "docs/doc_0181.pdf",
       "docs/doc_0148.pdf",
+      "docs/doc_0181.pdf",
+      "docs/doc_0131.pdf",
+      "docs/doc_0158.pdf",
       "docs/doc_0196.pdf",
-      "docs/doc_0155.pdf",
-      "docs/doc_0124.pdf",
-      "docs/doc_0197.pdf"
+      "docs/doc_0122.pdf",
+      "docs/doc_0159.pdf"
      ]
     },
     "semantic": {
@@ -2760,12 +2760,12 @@
       "notes/run_club_july.txt",
       "notes/router_reset.txt",
       "emails/sublet_offer.txt",
-      "notes/note_0014.txt",
-      "notes/note_0011.txt",
+      "notes/note_0009.txt",
       "notes/note_0067.txt",
-      "notes/note_0050.txt",
+      "notes/note_0014.txt",
       "notes/note_0007.txt",
-      "notes/note_0009.txt"
+      "notes/note_0050.txt",
+      "notes/note_0011.txt"
      ]
     },
     "semantic": {
@@ -3660,7 +3660,7 @@
    "query": "When is the library book due back?",
    "systems": {
     "bm25": {
-     "ndcg@10": 0.9398,
+     "ndcg@10": 0.9302,
      "p@5": 0.6,
      "mrr": 1.0,
      "answer_mrr": 1.0,
@@ -3668,8 +3668,8 @@
       "emails/library_due.txt",
       "notes/civic_service.txt",
       "history:https://www.google.com/search?q=Atomic+Habits+library+loan",
-      "notes/todo_atomic_habits_library_loan.txt",
       "notes/vikram_family.txt",
+      "notes/todo_atomic_habits_library_loan.txt",
       "notes/reading_list.txt",
       "notes/todo_the_twentieth_wife_book.txt",
       "notes/run_club_july.txt",
@@ -3788,8 +3788,8 @@
       "notes/team_sync_notes.txt",
       "notes/stripe_interview_prep.txt",
       "docs/lit_review_draft.pdf",
-      "emails/email_0094.txt",
-      "emails/email_0086.txt"
+      "emails/email_0087.txt",
+      "emails/email_0094.txt"
      ]
     },
     "semantic": {
@@ -4132,7 +4132,7 @@
       "notes/tara_dinner_rec.txt",
       "emails/gym_cancellation.txt",
       "emails/stripe_offer.txt",
-      "emails/reminder_figma_application.txt"
+      "emails/email_0093.txt"
      ]
     },
     "semantic": {
@@ -4581,8 +4581,8 @@
       "notes/hannah_contact.txt",
       "notes/ingrid_contact.txt",
       "docs/applecare_certificate.pdf",
-      "docs/doc_0154.pdf",
-      "docs/doc_0157.pdf"
+      "docs/doc_0143.pdf",
+      "docs/doc_0183.pdf"
      ]
     },
     "semantic": {
@@ -5234,8 +5234,8 @@
      "mrr": 0.3333,
      "answer_mrr": 0.3333,
      "top10": [
-      "notes/recruiter_call.txt",
       "history:https://systemdesign.example/rate-limiter",
+      "notes/recruiter_call.txt",
       "history:https://boards.greenhouse.io/figma/jobs/5123456",
       "notes/stripe_interview_prep.txt",
       "emails/hartwell_submitted.txt",
@@ -5576,9 +5576,9 @@
       "emails/second_harvest_volunteer.txt",
       "docs/doc_0190.pdf",
       "docs/mint_receipt.pdf",
-      "docs/doc_0179.pdf",
-      "docs/doc_0118.pdf",
-      "docs/doc_0194.pdf"
+      "docs/doc_0182.pdf",
+      "docs/doc_0135.pdf",
+      "docs/doc_0117.pdf"
      ]
     },
     "semantic": {
@@ -5908,11 +5908,11 @@
       "notes/todo_corepower_yoga_class.txt",
       "notes/yoga_goals.txt",
       "emails/united_booking.txt",
-      "notes/note_0034.txt",
-      "notes/note_0020.txt",
-      "notes/note_0042.txt",
       "notes/note_0046.txt",
-      "notes/note_0052.txt"
+      "notes/note_0060.txt",
+      "notes/note_0052.txt",
+      "notes/note_0042.txt",
+      "notes/note_0053.txt"
      ]
     },
     "semantic": {
@@ -6019,15 +6019,15 @@
      "answer_mrr": 0.0,
      "top10": [
       "notes/oil_change_quote.txt",
-      "notes/todo_dal_makhani.txt",
       "notes/todo_passport_renewal.txt",
       "notes/todo_figma_application.txt",
       "notes/todo_lost_umbrella.txt",
+      "notes/todo_dal_makhani.txt",
       "notes/todo_sjsu_hackathon.txt",
-      "notes/todo_corepower_yoga_class.txt",
-      "notes/note_0027.txt",
+      "notes/todo_opt_work_authorization.txt",
+      "notes/note_0026.txt",
       "notes/todo_second_harvest_donation.txt",
-      "notes/todo_opt_work_authorization.txt"
+      "notes/todo_chase_sapphire_card.txt"
      ]
     },
     "semantic": {
@@ -6135,14 +6135,14 @@
      "top10": [
       "history:https://brewbuch.example/scoby-hotel",
       "history:https://brewbuch.example/second-fermentation",
-      "docs/doc_0131.pdf",
-      "docs/doc_0181.pdf",
       "docs/doc_0148.pdf",
+      "docs/doc_0181.pdf",
+      "docs/doc_0131.pdf",
+      "docs/doc_0158.pdf",
       "docs/doc_0196.pdf",
-      "docs/doc_0155.pdf",
-      "docs/doc_0124.pdf",
-      "docs/doc_0197.pdf",
-      "docs/doc_0168.pdf"
+      "docs/doc_0122.pdf",
+      "docs/doc_0159.pdf",
+      "docs/doc_0187.pdf"
      ]
     },
     "semantic": {
@@ -6246,10 +6246,10 @@
       "emails/reminder_siddharth_s_coffee_order.txt",
       "notes/coffee_arjun.txt",
       "notes/siddharth_coffee.txt",
-      "notes/todo_dal_makhani.txt",
       "notes/todo_passport_renewal.txt",
       "notes/todo_figma_application.txt",
-      "notes/todo_lost_umbrella.txt"
+      "notes/todo_lost_umbrella.txt",
+      "notes/todo_dal_makhani.txt"
      ]
     },
     "semantic": {
@@ -6472,8 +6472,8 @@
      "top10": [
       "notes/run_club_sept.txt",
       "notes/run_club_july.txt",
-      "history:https://www.bestbuy.com/p/running+shoes-294",
       "history:https://www.homedepot.com/p/running+shoes-244",
+      "history:https://www.bestbuy.com/p/running+shoes-294",
       "notes/note_0037.txt",
       "notes/note_0001.txt",
       "notes/note_0062.txt",
@@ -6587,14 +6587,14 @@
      "top10": [
       "notes/committee_june.txt",
       "notes/committee_sept.txt",
-      "notes/note_0014.txt",
-      "notes/note_0011.txt",
-      "notes/note_0067.txt",
-      "notes/note_0050.txt",
-      "notes/note_0007.txt",
       "notes/note_0009.txt",
-      "notes/note_0017.txt",
-      "notes/note_0002.txt"
+      "notes/note_0067.txt",
+      "notes/note_0014.txt",
+      "notes/note_0007.txt",
+      "notes/note_0050.txt",
+      "notes/note_0011.txt",
+      "notes/note_0002.txt",
+      "notes/note_0017.txt"
      ]
     },
     "semantic": {
@@ -6705,8 +6705,8 @@
       "notes/ahmedabad_flights.txt",
       "notes/yosemite_plan.txt",
       "docs/doc_0192.pdf",
-      "notes/monstera_care.txt",
       "docs/wells_fargo_letter.pdf",
+      "notes/monstera_care.txt",
       "notes/apartment_budget.txt",
       "notes/dentist_visit.txt",
       "notes/mom_birthday.txt"
@@ -7149,9 +7149,9 @@
       "notes/dentist_visit.txt",
       "notes/arjun_pickup.txt",
       "notes/todo_masala_chai.txt",
+      "notes/todo_stripe_job_offer.txt",
       "notes/todo_tokyo_trip_in_march.txt",
-      "notes/todo_arijit_singh_concert.txt",
-      "notes/todo_october_rent_payment.txt"
+      "notes/todo_cmpe_295_workbook.txt"
      ]
     },
     "semantic": {
@@ -7243,14 +7243,14 @@
      "top10": [
       "notes/recruiter_call.txt",
       "notes/hannah_contact.txt",
-      "notes/patel_questions.txt",
       "notes/yosemite_plan.txt",
-      "notes/note_0027.txt",
+      "notes/patel_questions.txt",
       "notes/note_0026.txt",
       "notes/note_0037.txt",
-      "notes/note_0001.txt",
+      "notes/note_0027.txt",
       "notes/note_0039.txt",
-      "notes/note_0062.txt"
+      "notes/note_0001.txt",
+      "notes/note_0036.txt"
      ]
     },
     "semantic": {
@@ -7344,12 +7344,12 @@
       "notes/mom_birthday_plan.txt",
       "notes/hannah_gift.txt",
       "notes/todo_mom_s_birthday_present.txt",
-      "notes/note_0032.txt",
-      "notes/note_0066.txt",
+      "notes/note_0008.txt",
       "notes/note_0058.txt",
       "notes/note_0016.txt",
-      "notes/note_0008.txt",
-      "notes/note_0061.txt"
+      "notes/note_0066.txt",
+      "notes/note_0061.txt",
+      "notes/note_0032.txt"
      ]
     },
     "semantic": {
@@ -7447,10 +7447,10 @@
       "notes/chase_points.txt",
       "notes/passport_todo.txt",
       "notes/todo_immunization_record.txt",
-      "notes/todo_noosh_noshery_dinner.txt",
       "notes/todo_sunnyvale_apartment_lease.txt",
-      "notes/todo_macbook_pro_applecare.txt",
-      "notes/todo_geico_auto_policy.txt"
+      "notes/todo_noosh_noshery_dinner.txt",
+      "notes/todo_honda_civic_service.txt",
+      "notes/todo_macbook_pro_applecare.txt"
      ]
     },
     "semantic": {
@@ -7638,11 +7638,11 @@
       "history:https://www.youtube.com/watch?v=severance-s2",
       "history:https://www.youtube.com/watch?v=lofi-radio",
       "notes/hannah_contact.txt",
-      "notes/patel_questions.txt",
       "notes/yosemite_plan.txt",
+      "notes/patel_questions.txt",
+      "emails/email_0087.txt",
       "emails/email_0094.txt",
-      "emails/email_0086.txt",
-      "emails/email_0087.txt"
+      "emails/email_0086.txt"
      ]
     },
     "semantic": {
@@ -7743,7 +7743,7 @@
       "notes/kabir_venmo.txt",
       "notes/note_0025.txt",
       "notes/note_0005.txt",
-      "notes/note_0004.txt"
+      "notes/note_0029.txt"
      ]
     },
     "semantic": {
@@ -7857,8 +7857,8 @@
       "notes/kabir_venmo.txt",
       "notes/note_0025.txt",
       "notes/note_0005.txt",
-      "notes/note_0004.txt",
-      "notes/note_0029.txt"
+      "notes/note_0029.txt",
+      "notes/note_0004.txt"
      ]
     },
     "semantic": {
@@ -8200,8 +8200,8 @@
       "notes/kabir_venmo.txt",
       "notes/note_0025.txt",
       "notes/note_0005.txt",
-      "notes/note_0004.txt",
       "notes/note_0029.txt",
+      "notes/note_0004.txt",
       "notes/note_0056.txt",
       "notes/sameer_work.txt"
      ]
@@ -8541,10 +8541,10 @@
       "notes/lucia_wedding.txt",
       "notes/note_0028.txt",
       "notes/note_0017.txt",
-      "docs/doc_0153.pdf",
       "docs/doc_0142.pdf",
       "docs/doc_0137.pdf",
-      "docs/doc_0126.pdf"
+      "docs/doc_0153.pdf",
+      "docs/doc_0186.pdf"
      ]
     },
     "semantic": {

@@ -140,7 +140,8 @@ class TestQueryEndpoint:
             c = TestClient(app, raise_server_exceptions=False)
             c.get("/query", params={"q": "test", "top_k": 5})
 
-        mock_retrieve.assert_called_once_with(query="test", k=5)
+        assert mock_retrieve.call_args.kwargs["query"] == "test"
+        assert mock_retrieve.call_args.kwargs["k"] == 5
 
     def test_source_path_not_in_response(self):
         with patch("api.query.count", return_value=5), \

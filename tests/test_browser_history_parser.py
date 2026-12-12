@@ -239,6 +239,18 @@ def test_safari_page_uses_latest_visit_title_and_time(tmp_path):
     }
 
 
+def test_safari_untitled_latest_visit_keeps_the_last_known_title(tmp_path):
+    path = _make_safari_history(tmp_path, [
+        ("https://arxiv.org/abs/1706.03762", 2, [
+            (SAFARI_MAR_15_2026 - 60, "[1706.03762] Attention Is All You Need"),
+            (SAFARI_MAR_15_2026, None),
+        ]),
+    ])
+    (chunk,) = parse_browser_history(path)
+    assert chunk.metadata["title"] == "[1706.03762] Attention Is All You Need"
+    assert chunk.metadata["last_modified"] == "2026-03-15T19:00:00+00:00"  # time still from the newest visit
+
+
 def test_safari_newest_first_skips_non_web_and_merges_duplicates(tmp_path):
     path = _make_safari_history(tmp_path, [
         ("https://old.example.com/", 1, [(SAFARI_MAR_15_2026 - 50, "Old")]),

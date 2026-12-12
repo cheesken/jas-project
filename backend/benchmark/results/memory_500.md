@@ -1,6 +1,6 @@
 # Memory benchmark (500 + 62 documents)
 
-Run 2026-12-06T01:40:50+00:00. Queries: 14 keyword, 14 phrase, 22 question, 10 temporal, 6 episodic, 8 multihop, 10 unanswerable. 562 chunks; base file times spread over 120 days. Indexing took 7.2 s.
+Run 2026-12-07T02:31:59+00:00. Queries: 14 keyword, 14 phrase, 22 question, 10 temporal, 6 episodic, 8 multihop, 10 unanswerable. 562 chunks; base file times spread over 120 days. Indexing took 7.7 s.
 
 ## NDCG@10
 
@@ -26,31 +26,31 @@ Run 2026-12-06T01:40:50+00:00. Queries: 14 keyword, 14 phrase, 22 question, 10 t
 
 ## Abstention (full system)
 
-At the configured threshold 0.45: said "not in your documents" for 9/10 unanswerable queries and wrongly for 5/74 answerable ones (balanced accuracy 0.916). Time-scoped and entity-matched queries never abstain on similarity alone.
+At the configured threshold 0.45: said "not in your documents" for 9/10 unanswerable queries and wrongly for 3/74 answerable ones (balanced accuracy 0.93). Time-scoped and entity-matched queries never abstain on similarity alone.
 
 | Threshold | Unanswerable caught | Answerable wrongly refused | Balanced accuracy |
 | --- | --- | --- | --- |
 | 0.2 | 0/10 | 1/74 | 0.493 |
 | 0.25 | 1/10 | 1/74 | 0.543 |
 | 0.3 | 2/10 | 1/74 | 0.593 |
-| 0.35 | 3/10 | 2/74 | 0.636 |
-| 0.4 | 7/10 | 2/74 | 0.836 |
-| 0.45 | 9/10 | 5/74 | 0.916 |
-| 0.5 | 10/10 | 12/74 | 0.919 |
-| 0.55 | 10/10 | 17/74 | 0.885 |
-| 0.6 | 10/10 | 21/74 | 0.858 |
-| 0.65 | 10/10 | 26/74 | 0.824 |
-| 0.7 | 10/10 | 27/74 | 0.818 |
+| 0.35 | 3/10 | 1/74 | 0.643 |
+| 0.4 | 7/10 | 1/74 | 0.843 |
+| 0.45 | 9/10 | 3/74 | 0.93 |
+| 0.5 | 10/10 | 6/74 | 0.959 |
+| 0.55 | 10/10 | 8/74 | 0.946 |
+| 0.6 | 10/10 | 8/74 | 0.946 |
+| 0.65 | 10/10 | 10/74 | 0.932 |
+| 0.7 | 10/10 | 10/74 | 0.932 |
 
 ## Answer checking
 
-Support threshold 0.6, sentences checked against the top 5 excerpts.
+Support threshold 0.4, sentences checked against the top 5 excerpts.
 
 | Sentences taken from | Should be | Judged supported |
 | --- | --- | --- |
 | the retrieved answer document | supported | 136/136 |
-| another query's answer | unsupported | 1/141 |
-| the same topic's related document, not retrieved | unsupported | 4/25 |
+| another query's answer | unsupported | 6/141 |
+| the same topic's related document, not retrieved | unsupported | 5/25 |
 
 ## Per query (NDCG@10)
 

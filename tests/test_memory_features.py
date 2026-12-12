@@ -44,7 +44,8 @@ def test_calendar_phrases_become_windows(query, start, end, rest):
 @pytest.mark.parametrize("query, relation, anchor, rest", [
     ("What was I looking at right before I booked the flight to Denver?", "before",
      "booked the flight to Denver", "What was I looking at"),
-    ("What was I reading after the call with the recruiter?", None, None, None),
+    ("What was I reading after the call with the recruiter?", "after",
+     "call with the recruiter", "What was I reading"),
     ("What was I reading after I had the call with the recruiter?", "after",
      "the call with the recruiter", "What was I reading"),
     ("What else was I doing around the time I paid the parking ticket?", "around",
@@ -58,6 +59,14 @@ def test_anchored_phrases(query, relation, anchor, rest):
         assert scope is None
         return
     assert (scope.relation, scope.anchor, scope.rest) == (relation, anchor, rest)
+
+
+def test_anchored_labels_read_naturally():
+    label = lambda q: timescope.parse(q, NOW).label
+    assert label("What was I reading after I had the call with the recruiter?") == "after you had the call with the recruiter"
+    assert label("What was I doing before I booked the flight?") == "before you booked the flight"
+    assert label("What else was I doing around the time I paid the ticket?") == "around the time you paid the ticket"
+    assert label("What did I look up while I was planning the trip?") == "around the time you were planning the trip"
 
 
 @pytest.mark.parametrize("query", ["When is my teeth cleaning?", "passport appointment",
@@ -322,34 +331,37 @@ def test_api_abstains_without_calling_the_llm():
     llm.assert_not_called()
 
 
-def test_api_reports_time_window_connections_and_verification():
+def test_api_reports_time_window_and_passes_connections_to_the_llm():
     scope = timescope.parse("book club pick last week", NOW)
     r = Retrieval([_result()], scope=scope, window=(scope.start, scope.end), connections=["A -> B -> C"])
-    verification = {"supported": 1, "total": 1, "sentences": []}
     with patch("api.query.count", return_value=5), \
          patch("api.query.retrieve", return_value=r), \
-         patch("api.query.get_embedder"), \
-         patch("api.query.faithfulness.verify", return_value=verification), \
          patch("api.query.OllamaService") as llm:
         llm.return_value.generate.return_value = "The pick was Klara and the Sun [1]."
         body = _client().get("/query", params={"q": "book club pick last week"}).json()
     assert body["interpretation"] == "Limited to last week (Sep 21 – Sep 27, 2026)."
     assert body["connections"] == ["A -> B -> C"]
-    assert body["verification"] == verification
     notes = llm.return_value.generate.call_args.kwargs["notes"]
     assert notes == ["Limited to last week (Sep 21 – Sep 27, 2026).", "A -> B -> C"]
 
 
-def test_stream_sends_verification_after_tokens():
+def test_stream_sends_results_then_tokens():
     with patch("api.query.count", return_value=5), \
          patch("api.query.retrieve", return_value=Retrieval([_result()], top_similarity=0.9)), \
-         patch("api.query.get_embedder"), \
-         patch("api.query.faithfulness.verify", return_value={"supported": 0, "total": 1, "sentences": []}), \
          patch("api.query.OllamaService") as llm:
         llm.return_value.generate_stream.return_value = iter(["The answer is ", "in excerpt one [1]."])
         text = _client().get("/query/stream", params={"q": "x"}).text
     events = [json.loads(line[6:]) for line in text.splitlines() if line.startswith("data: ")]
-    assert [e["type"] for e in events] == ["results", "token", "token", "verification", "done"]
+    assert [e["type"] for e in events] == ["results", "token", "token", "done"]
+
+
+def test_anchored_interpretation_names_the_day_not_the_file():
+    scope = timescope.parse("What was I reading after I had the call with the recruiter?", NOW)
+    anchor = Result("c", "t", "/recruiter_call.txt", "recruiter_call.txt", "Document", 0.5,
+                    datetime(2026, 11, 21, 17, 39, tzinfo=UTC).isoformat())
+    text = api.query.interpretation(Retrieval([], scope=scope, window=(NOW, NOW), anchor=anchor))
+    assert text.startswith("Showing what you were doing after you had the call with the recruiter on Nov 2")
+    assert "recruiter_call.txt" not in text
 
 
 def test_prompt_numbers_excerpts_and_includes_notes():
@@ -358,3 +370,63 @@ def test_prompt_numbers_excerpts_and_includes_notes():
     assert "[1]\nalpha" in prompt and "[2]\nbeta" in prompt
     assert "How these excerpts relate:\n- Rohan -> Kavya" in prompt
     assert "cite the excerpt" in prompt
+
+
+def test_question_words_found_in_a_result_prevent_refusal():
+    from services.query import _terms_found, content_terms
+    syllabus = {"document": "CMPE 272 syllabus. Grading: homework 30 percent, final project 45 percent."}
+    assert content_terms("How much is the final project worth in 272?") == {"final", "project", "worth", "272"}
+    assert _terms_found("How much is the final project worth in 272?", [syllabus])  # 3 of 4 words
+    assert not _terms_found("What is my student ID number?", [syllabus])
+    hit = Result("c", "t", "/p", "p", "Document", 0.3, NOW.isoformat())
+    assert not Retrieval([hit], top_similarity=0.3, term_match=True).nothing_relevant
+
+
+def test_sentence_citing_two_excerpts_is_checked_against_them_together():
+    excerpts = ["Designing a rate limiter - System Design Interview",
+                "Consistent hashing explained - ByteByteGo"]
+    question = "What was I reading after the call with the recruiter?"
+    answer = "After the call with the recruiter you read designing a rate limiter [1] and consistent hashing explained [2]."
+    out = faithfulness.verify(answer, excerpts, BagOfWords(), threshold=0.6, question=question)
+    assert out["supported"] == 1 and out["sentences"][0]["excerpt"] == 1
+    made_up = "After the call you studied Kubernetes autoscaling and the CAP theorem [1]."
+    assert faithfulness.verify(made_up, excerpts, BagOfWords(), threshold=0.6, question=question)["supported"] == 0
+
+
+def test_restating_and_meta_sentences_are_not_claims():
+    q = "what did i read about transformers yesterday"
+    answer = ("You read about transformers yesterday! Specifically, you read about \"The Illustrated Transformer\" [1]. "
+              "This excerpt provides information on transformers, so I can tell you that you learned about transformers yesterday.")
+    found = faithfulness.claims(answer, q)
+    assert found == ['Specifically, you read about "The Illustrated Transformer" [1].']
+
+
+def test_numbers_and_names_must_appear_in_the_sources():
+    excerpts = ["Grading: homework 30 percent, midterm 25 percent, final project 45 percent."]
+    q = "How much is the final project worth in 272?"
+    right = faithfulness.verify("The final project is worth 45 percent [1].", excerpts, BagOfWords(), threshold=0.3, question=q)
+    wrong = faithfulness.verify("The final project is worth 60 percent [1].", excerpts, BagOfWords(), threshold=0.3, question=q)
+    assert right["supported"] == 1
+    assert wrong["supported"] == 0 and wrong["sentences"][0]["missing"] == ["60"]
+
+
+def test_now_uses_the_time_zone_the_app_sends():
+    from api.query import _now
+    assert str(_now("America/Los_Angeles").tzinfo) == "America/Los_Angeles"
+    assert _now("Not/AZone").tzinfo is not None  # falls back instead of failing
+
+
+@pytest.mark.parametrize("query, relation, anchor, label", [
+    ("what i was reading about after my call with the recruiter?", "after", "call with the recruiter",
+     "after your call with the recruiter"),
+    ("What did I look up before the midterm?", "before", "midterm", "before the midterm"),
+    ("What was I doing during our trip to Denver?", "around", "trip to Denver", "around the time of your trip to Denver"),
+])
+def test_events_named_as_nouns_are_anchors(query, relation, anchor, label):
+    scope = timescope.parse(query, NOW)
+    assert (scope.relation, scope.anchor, scope.label) == (relation, anchor, label)
+
+
+def test_llm_answers_are_deterministic():
+    from services.ollama import OllamaService
+    assert OllamaService.OPTIONS == {"temperature": 0, "seed": 0}

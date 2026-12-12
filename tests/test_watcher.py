@@ -209,3 +209,28 @@ def test_fetch_api_dirs_keeps_previous_when_api_down():
 
     with patch("watcher.watcher.requests.get", side_effect=real_requests.exceptions.ConnectionError("down")):
         assert _fetch_api_dirs({"/kept"}) == {"/kept"}
+
+
+def test_fire_retries_until_the_api_is_back(tmp_path):
+    """The API restarting mid-scan used to drop every file sent in those seconds."""
+    import requests as real_requests
+    test_file = tmp_path / "note.txt"
+    test_file.write_text("hello")
+    ok = MagicMock(status_code=201)
+    ok.json.return_value = {"job_id": "j1"}
+    with patch("watcher.watcher.requests.post",
+               side_effect=[real_requests.exceptions.ConnectionError("restarting"), MagicMock(status_code=503), ok]) as post, \
+         patch("watcher.watcher.time.sleep") as sleep:
+        DebouncedIngestHandler()._fire(str(test_file), "txt")
+    assert post.call_count == 3
+    assert [c.args[0] for c in sleep.call_args_list] == [1, 2]
+
+
+def test_fire_gives_up_after_the_last_retry(tmp_path):
+    import requests as real_requests
+    test_file = tmp_path / "note.txt"
+    test_file.write_text("hello")
+    with patch("watcher.watcher.requests.post", side_effect=real_requests.exceptions.ConnectionError("down")) as post, \
+         patch("watcher.watcher.time.sleep"):
+        DebouncedIngestHandler()._fire(str(test_file), "txt")
+    assert post.call_count == 6

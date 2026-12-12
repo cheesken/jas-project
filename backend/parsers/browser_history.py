@@ -31,10 +31,14 @@ CHROME_QUERY = """
 """
 
 # Safari keeps one row per URL and one per visit; the page title lives on the
-# visit. SQLite returns the bare v.title from the row holding MAX(visit_time),
-# so each page gets the title of its most recent visit.
+# visit. Use the newest visit that has a title: a redirect or reload can add a
+# visit with none, which left pages such as an arXiv paper indexed as a bare URL.
 SAFARI_QUERY = """
-    SELECT i.url, v.title, i.visit_count, MAX(v.visit_time) AS last_visit
+    SELECT i.url,
+           (SELECT t.title FROM history_visits t
+            WHERE t.history_item = i.id AND t.title IS NOT NULL AND t.title != ''
+            ORDER BY t.visit_time DESC LIMIT 1) AS title,
+           i.visit_count, MAX(v.visit_time) AS last_visit
     FROM history_items i
     JOIN history_visits v ON v.history_item = i.id
     GROUP BY i.id

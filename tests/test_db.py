@@ -171,3 +171,10 @@ def test_concurrent_read_write_does_not_deadlock(tmp_path):
     t.join(timeout=5)
     assert done.is_set()
     assert not errors
+
+
+def test_database_does_not_use_wal(tmp_path):
+    """WAL's shared-memory file isn't shared between Docker containers on macOS."""
+    from services.db import SQLiteDB
+    db = SQLiteDB(str(tmp_path / "jobs.db"))
+    assert db._conn.execute("PRAGMA journal_mode").fetchone()[0] == "delete"

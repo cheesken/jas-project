@@ -22,12 +22,18 @@ class OllamaService:
         "Do not guess or make up information. "
         "If the excerpts contain relevant information, share it even if it is only a partial answer — do not withhold it. "
         "After each fact, cite the excerpt it came from in square brackets, like [2]. "
+        "Answer the question directly, as if talking to the user about their own files. "
+        "Do not mention the excerpts, how they were chosen, or why they match. Never write the word \"excerpt\". "
         "Only say \"I could not find that in your documents\" if the excerpts contain truly nothing relevant.\n\n"
         "Excerpts from the user's documents:\n{context}\n\n"
         "{notes}"
         "Question: {query}\n"
         "Answer (based only on the excerpts above):"
     )
+
+    # Same question, same excerpts -> same answer. With sampling on, asking twice
+    # gave different wording and sometimes different claims.
+    OPTIONS = {"temperature": 0, "seed": 0}
 
     def __init__(self, base_url: str | None = None, model: str | None = None):
         self.base_url = base_url or os.environ.get("OLLAMA_URL", "http://localhost:11434")
@@ -51,7 +57,7 @@ class OllamaService:
         try:
             response = requests.post(
                 f"{self.base_url}/api/generate",
-                json={"model": self.model, "prompt": prompt, "stream": False},
+                json={"model": self.model, "prompt": prompt, "stream": False, "options": self.OPTIONS},
                 timeout=self.timeout_seconds,
             )
         except requests.exceptions.Timeout as e:
@@ -81,7 +87,7 @@ class OllamaService:
         try:
             response = requests.post(
                 f"{self.base_url}/api/generate",
-                json={"model": self.model, "prompt": prompt, "stream": True},
+                json={"model": self.model, "prompt": prompt, "stream": True, "options": self.OPTIONS},
                 stream=True,
                 timeout=self.timeout_seconds,
             )

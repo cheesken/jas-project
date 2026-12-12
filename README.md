@@ -85,7 +85,7 @@ Time-scoped search uses a numeric `ts` stored on each chunk at ingest. Chunks in
 |------|-------|-------|
 | `backend/api/main.py` | Shamathmika | FastAPI app, router wiring, lifespan |
 | `backend/api/ingest.py` | Ananya | `POST /ingest` (`force` re-runs an indexed file), `GET /ingest/{job_id}`, `POST /reindex` (re-runs every indexed file) |
-| `backend/api/query.py` | Shamathmika | `GET /query`, `GET /query/stream`: abstains when nothing relevant is found, reports the time window or anchor event, graph connections and a per-sentence answer check |
+| `backend/api/query.py` | Shamathmika | `GET /query`, `GET /query/stream`: abstains when nothing relevant is found, reports the time window or anchor event, and graph connections passed to the LLM |
 | `backend/api/status.py` | Jahnavi | `GET /status` |
 | `backend/parsers/base.py` | Ananya | `Chunk`, `ParseError` |
 | `backend/parsers/pdf.py` | Ananya | `parse_pdf()` |
@@ -96,7 +96,7 @@ Time-scoped search uses a numeric `ts` stored on each chunk at ingest. Chunks in
 | `backend/services/db.py` | Jahnavi | SQLite adapter |
 | `backend/services/query.py` | Jahnavi | `QueryService`, `Result`, `search()`, `retrieve()`, `count()`; time-scoped and episodic search, multi-hop graph paths and bridges |
 | `backend/services/timescope.py` | Shamathmika | Time phrases ("last week", "in July", "before I booked…") to search windows |
-| `backend/services/faithfulness.py` | Shamathmika | Checks each answer sentence against the excerpts it was given |
+| `backend/services/faithfulness.py` | Shamathmika | Per-sentence answer checker, evaluated in the memory benchmark; not used by the app |
 | `backend/services/ollama.py` | Shamathmika | `OllamaService`, error classes |
 | `backend/worker/celery_app.py` | Jahnavi | Celery configuration |
 | `backend/worker/tasks.py` | Jahnavi | `ingest_task` |

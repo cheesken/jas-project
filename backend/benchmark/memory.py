@@ -167,7 +167,7 @@ def retrieve(systems, name: str, query: str):
 def abstains(r, threshold: float) -> bool:
     if not r.results:
         return True
-    return r.scope is None and not r.entity_match and r.top_similarity < threshold
+    return r.scope is None and not r.entity_match and not r.term_match and r.top_similarity < threshold
 
 
 def run(size: int, out_dir: str, work_dir: str, llm: bool = False) -> dict:

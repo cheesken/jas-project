@@ -48,18 +48,6 @@ const styles = {
     color: '#6B6259',
     marginBottom: '12px',
   },
-  check: {
-    marginTop: '12px',
-    paddingTop: '10px',
-    borderTop: '1px solid #E8E2DA',
-    fontSize: '13px',
-    color: '#6B6259',
-  },
-  unsupported: {
-    margin: '6px 0 0',
-    paddingLeft: '18px',
-    color: '#8A4B12',
-  },
 };
 
 export default function SearchResultsScreen({ query, onSearch }) {
@@ -69,7 +57,6 @@ export default function SearchResultsScreen({ query, onSearch }) {
   const [response, setResponse] = useState('');
   const [error, setError] = useState(null);
   const [interpretation, setInterpretation] = useState(null);
-  const [verification, setVerification] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -79,11 +66,12 @@ export default function SearchResultsScreen({ query, onSearch }) {
     setResults([]);
     setResponse('');
     setInterpretation(null);
-    setVerification(null);
 
     const controller = new AbortController();
 
-    fetch(`http://localhost:8000/query/stream?q=${encodeURIComponent(query)}&top_k=10`, {
+    // Send the time zone so "yesterday" means the user's yesterday, not the server's (UTC).
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    fetch(`http://localhost:8000/query/stream?q=${encodeURIComponent(query)}&top_k=10&tz=${encodeURIComponent(tz)}`, {
       signal: controller.signal,
     })
       .then(async (res) => {
@@ -112,8 +100,6 @@ export default function SearchResultsScreen({ query, onSearch }) {
               setStreaming(true);
             } else if (data.type === 'token') {
               setResponse((prev) => prev + data.token);
-            } else if (data.type === 'verification') {
-              setVerification(data.verification);
             } else if (data.type === 'done') {
               setStreaming(false);
             } else if (data.type === 'error') {
@@ -157,16 +143,6 @@ export default function SearchResultsScreen({ query, onSearch }) {
             <div style={styles.responseBox}>
               {response}
               {streaming && <span style={{ opacity: 0.5 }}>▋</span>}
-              {verification && verification.supported < verification.total && (
-                <div style={styles.check} data-testid="verification">
-                  Not found in your documents, so double-check:
-                  <ul style={styles.unsupported}>
-                    {verification.sentences.filter((s) => !s.supported).map((s) => (
-                      <li key={s.text}>“{s.text}”</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
           )}
 

@@ -39,7 +39,10 @@ services:
     depends_on:
       - redis
       - chroma
-    command: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+    # No --reload: with it, a crashed server process leaves the reloader running, so the
+    # container stays "up" but never answers. Without it the container exits and restarts.
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    restart: unless-stopped
     # NOTE: host.docker.internal works on Docker Desktop (macOS/Windows).
     # Linux dev requires: extra_hosts: ["host.docker.internal:host-gateway"]
 
@@ -62,6 +65,7 @@ services:
       - redis
       - chroma
     command: celery -A worker.celery_app worker --loglevel=info --concurrency=2
+    restart: unless-stopped
 
   watcher:
     build: ./backend

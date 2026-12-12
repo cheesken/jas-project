@@ -96,12 +96,19 @@ Results ([memory_500.md](results/memory_500.md)):
   original 500-document benchmark (`retrieval.py`) the full system scores 0.856, as before.
   Multi-hop bridges follow entities in the top result only: following the top 3 scored 0.802
   on multi-hop but cost ordinary queries (0.852 -> 0.847 on the original benchmark).
-- Abstention at the default threshold 0.45: 9/10 unanswerable queries get
-  "not in your documents"; 5/74 answerable ones are wrongly refused (their
+- Abstention refuses only when similarity is below 0.45 *and* no top-3 result contains half of
+  the question's topic words (similarity alone refused long, relevant documents such as a syllabus).
+  At the default threshold 0.45: 9/10 unanswerable queries get
+  "not in your documents"; 3/74 answerable ones are wrongly refused (their
   results are still shown).
-- Answer checking (`services/faithfulness.py`, threshold 0.6) accepts 136/136
-  sentences from the retrieved answer, wrongly accepts 1/141 sentences from
-  unrelated documents and 4/25 from same-topic documents that weren't retrieved.
+- Answer checking (`services/faithfulness.py`, evaluated here but **not used in the app**: in practice
+  its warnings were mostly about harmless wording, and unanswerable questions are already refused) flags a sentence when it contains a number or name
+  absent from the sources, or when its meaning is far from them (similarity below 0.4). It accepts
+  136/136 sentences from the retrieved answer, and wrongly accepts 6/141 from unrelated documents
+  and 5/25 from same-topic documents that weren't retrieved. A stricter 0.6 threshold rejected all
+  of those, but in the app it also flagged harmless background the model adds ("an article about
+  the transformer model in deep learning"), so the app uses 0.4 and relies on the fact check for
+  wrong numbers, names and dates.
 
 Known failures and limits:
 

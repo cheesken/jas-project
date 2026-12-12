@@ -33,7 +33,13 @@ _UNIT = r"(day|week|month|year)s?"
 # "while I ...", "when I ..." (only mid-sentence, so "When is my ..." never matches).
 _ANCHOR = re.compile(
     r"\b(?:right |just |shortly )?(before|after|around the time(?: when| that)?|while|(?<=\w )when)"
-    r" i(?:'d| had| was)? (.+?)[?.!]*$",
+    r" i('d| had| was)? (.+?)[?.!]*$",
+    re.I,
+)
+# The same with an event named as a noun: "after my call with the recruiter",
+# "before the midterm", "during our trip to Denver".
+_ANCHOR_EVENT = re.compile(
+    r"\b(?:right |just |shortly )?(before|after|during|around the time of) (my|the|our) (.+?)[?.!]*$",
     re.I,
 )
 
@@ -121,9 +127,21 @@ def parse(query: str, now: datetime) -> Optional[TimeScope]:
     if m and m.start() > 0:
         relation = m.group(1).lower()
         relation = "around" if relation.startswith(("around", "while", "when")) else relation
-        anchor = m.group(2).strip()
+        aux = {"'d": "had ", " had": "had ", " was": "were "}.get((m.group(2) or "").lower(), "")
+        anchor = m.group(3).strip()
+        lead = "around the time" if relation == "around" else relation
         return TimeScope(rest=_strip(query, m.start(), m.end()), anchor=anchor, relation=relation,
-                         label=f"{relation} you {anchor}")
+                         label=f"{lead} you {aux}{anchor}")
+
+    m = _ANCHOR_EVENT.search(query)
+    if m and m.start() > 0:
+        relation = m.group(1).lower()
+        relation = "around" if relation.startswith(("around", "during")) else relation
+        det = {"my": "your", "our": "your"}.get(m.group(2).lower(), m.group(2).lower())
+        anchor = m.group(3).strip()
+        lead = "around the time of" if relation == "around" else relation
+        return TimeScope(rest=_strip(query, m.start(), m.end()), anchor=anchor, relation=relation,
+                         label=f"{lead} {det} {anchor}")
 
     hit = _calendar(query, now)
     if hit is None:

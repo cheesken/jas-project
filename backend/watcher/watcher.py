@@ -22,6 +22,7 @@ EXTENSION_MAP = {
 DEBOUNCE_SECONDS = float(os.environ.get("WATCHER_DEBOUNCE", "2.0"))
 API_URL = os.environ.get("API_URL", "http://api:8000")
 POLL_SECONDS = float(os.environ.get("WATCH_POLL_SECONDS", "5.0"))
+RETRIES = 5  # waits 1+2+4+8+16 s, enough for the API to restart
 
 
 def _get_file_type(path: str):
@@ -75,20 +76,32 @@ class DebouncedIngestHandler(FileSystemEventHandler):
             return
 
         logger.info("Ingesting watched file: %s (type=%s)", path, file_type)
-        try:
-            resp = requests.post(
-                f"{API_URL}/ingest",
-                json={"file_path": path, "file_type": file_type},
-                timeout=10,
-            )
-            if resp.status_code == 201:
-                logger.info("Ingest accepted: %s -> job %s", path, resp.json().get("job_id"))
-            elif resp.status_code == 409:
-                logger.info("File already ingested (409): %s", path)
-            else:
-                logger.warning("Ingest returned %d for %s: %s", resp.status_code, path, resp.text)
-        except requests.exceptions.RequestException as e:
-            logger.error("Failed to POST ingest for %s: %s", path, e)
+        # Retry with a growing wait: if the API restarts mid-scan (it did once,
+        # during a 50-file folder scan), files sent in those seconds were lost.
+        for attempt in range(RETRIES + 1):
+            try:
+                resp = requests.post(
+                    f"{API_URL}/ingest",
+                    json={"file_path": path, "file_type": file_type},
+                    timeout=10,
+                )
+                if resp.status_code == 201:
+                    logger.info("Ingest accepted: %s -> job %s", path, resp.json().get("job_id"))
+                    return
+                if resp.status_code == 409:
+                    logger.info("File already ingested (409): %s", path)
+                    return
+                if resp.status_code < 500:
+                    logger.warning("Ingest returned %d for %s: %s", resp.status_code, path, resp.text)
+                    return
+                error = f"HTTP {resp.status_code}"
+            except requests.exceptions.RequestException as e:
+                error = str(e)
+            if attempt < RETRIES:
+                wait = 2 ** attempt
+                logger.warning("Ingest failed for %s (%s); retrying in %ds", path, error, wait)
+                time.sleep(wait)
+        logger.error("Failed to POST ingest for %s after %d attempts: %s", path, RETRIES + 1, error)
 
 
 def _fetch_api_dirs(previous: Set[str]) -> Set[str]:

@@ -1,5 +1,6 @@
 import logging
 import os
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Set, Tuple
@@ -34,6 +35,7 @@ BRIDGE_TYPES = {"PERSON", "ORG", "GPE"}  # DATE entities ("Tuesday") link unrela
 # Below this vector similarity, with no entity or time match, the answer is
 # "not in your documents" rather than an LLM guess. Calibrated by benchmark.memory.
 ABSTAIN_THRESHOLD = float(os.environ.get("ABSTAIN_THRESHOLD", "0.45"))
+TERM_CHECK_TOP = 3         # results checked for the question's own words
 EPISODE_FETCH = 5          # x k chunks fetched from an episode window before ranking by time
 
 
@@ -74,15 +76,41 @@ class Retrieval:
     connections: List[str] = field(default_factory=list)
     top_similarity: float = 0.0
     entity_match: bool = False
+    term_match: bool = False
 
     @property
     def nothing_relevant(self) -> bool:
         """True when nothing retrieved is close enough to answer from."""
         if not self.results:
             return True
-        if self.scope is not None or self.entity_match:
+        if self.scope is not None or self.entity_match or self.term_match:
             return False
         return self.top_similarity < ABSTAIN_THRESHOLD
+
+
+# Words that carry no topic, ignored when checking whether the question's own
+# words appear in a result.
+_STOPWORDS = set("""a an and are as at be by can could did do does for from had has have how i i'm in is it
+its me my of on or our should so that the their them then there these they this to was we were what when
+where which who whom why will with would you your about any anything get got many much tell""".split())
+
+
+def content_terms(text: str) -> Set[str]:
+    words = re.findall(r"[a-z0-9]+(?:'[a-z]+)?", text.lower())
+    return {w for w in words if w not in _STOPWORDS and (len(w) >= 3 or w.isdigit())}
+
+
+def _terms_found(query: str, raw: List[dict]) -> bool:
+    """True if one top result contains at least half of the question's topic words.
+
+    Similarity alone can't separate "nothing relevant" from "relevant but long":
+    a syllabus scores 0.35 against "how much is the final project worth in 272?",
+    the same as truly unanswerable questions. Shared words settle it.
+    """
+    terms = content_terms(query)
+    if not terms:
+        return False
+    return any(len(terms & content_terms(r["document"])) * 2 >= len(terms) for r in raw)
 
 
 def _timestamp(meta: dict) -> datetime:
@@ -145,7 +173,8 @@ class QueryService:
         connections = [text for text, docs in kg_context.connections
                        if top in docs and len(shown & set(docs)) >= 2]
         return Retrieval(results, scope=scope, window=window, connections=connections,
-                         top_similarity=top_similarity, entity_match=bool(kg_context.matched))
+                         top_similarity=top_similarity, entity_match=bool(kg_context.matched),
+                         term_match=_terms_found(query, raw[:TERM_CHECK_TOP]))
 
     def _query(self, vector: List[float], k: int,
                window: Optional[Tuple[datetime, datetime]] = None, where: Optional[dict] = None) -> List[dict]:
@@ -344,12 +373,8 @@ def search(query: str, k: int = 10) -> List[Result]:
     return _get_service().search(query, k=k)
 
 
-def retrieve(query: str, k: int = 10) -> Retrieval:
-    return _get_service().retrieve(query, k=k)
-
-
-def get_embedder() -> EmbeddingService:
-    return _get_service()._embedder
+def retrieve(query: str, k: int = 10, now: Optional[datetime] = None) -> Retrieval:
+    return _get_service().retrieve(query, k=k, now=now)
 
 
 def count() -> int:

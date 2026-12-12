@@ -39,7 +39,12 @@ class SQLiteDB:
 
     def _init_schema(self) -> None:
         cur = self._conn.cursor()
-        cur.execute("PRAGMA journal_mode=WAL")
+        # Not WAL: WAL shares state through a memory-mapped -shm file, and the API and
+        # worker are separate containers on a Docker Desktop bind mount, where that
+        # mapping isn't shared. The worker then missed jobs the API had just written
+        # ("Job not found", files stuck Pending) and the database once corrupted.
+        # The rollback journal coordinates through file locks, which do work there.
+        cur.execute("PRAGMA journal_mode=DELETE")
         cur.execute(
             """
             CREATE TABLE IF NOT EXISTS jobs (
