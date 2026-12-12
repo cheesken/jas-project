@@ -27,30 +27,89 @@ After that everything runs offline. The installed app keeps its index in
 The app isn't code-signed, so on another Mac the first open needs right-click > Open
 (or System Settings > Privacy & Security > Open Anyway).
 
-## Running the project
+## Developer setup (macOS)
 
-**Prerequisites:** Docker Desktop, Ollama running natively with a model pulled.
+Use this to run the app from the repo while working on it. To just use the app, see
+[Installing the app](#installing-the-app-macos) instead.
+
+### Prerequisites
+
+1. **Homebrew** ([brew.sh](https://brew.sh)).
+2. **Node 24 LTS.** Electron 28 is old, so avoid the newest Node release:
+   ```bash
+   brew install node@24 && brew link node@24
+   ```
+3. **Docker Desktop:** `brew install --cask docker-desktop`, or the
+   [installer](https://www.docker.com/products/docker-desktop/).
+4. **Ollama:** `brew install --cask ollama-app`, or the [installer](https://ollama.com/download).
+
+### First run
+
+1. Open **Docker Desktop** and accept its terms. Wait until it says the engine is running:
+   `docker compose` won't work before that.
+2. Open **Ollama** and pull the model the app uses (4.7 GB):
+   ```bash
+   ollama pull llama3:8b
+   ```
+   The smaller `llama3.2:3b` (2 GB) answers about twice as fast. To use it instead, pull it and
+   change `OLLAMA_MODEL` in `docker-compose.yml`, which is the only place that sets it.
+3. Build and start the backend. The first build takes 10–20 minutes:
+   ```bash
+   docker compose up -d --build
+   ```
+   It's ready when `curl localhost:8000/health` returns `{"status":"ok"}`.
+4. Install the frontend packages and start the app:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+   This starts the Vite dev server on `localhost:5173` and opens the app in an Electron window.
+
+### Every day
+
+1. Open Docker Desktop and Ollama.
+2. Run `npm run dev` in `frontend/`. The app starts the backend containers itself if they're stopped.
+
+### After `git pull`
+
+The backend code is copied into the Docker images when they're built, so rebuild after every pull.
+Otherwise the backend keeps running the old code:
 
 ```bash
-# Faster responses (~2x), smaller download (2 GB)
-ollama pull llama3.2:3b
-
-# OR Higher quality, slower (4.7 GB)
-ollama pull llama3:8b
-
 docker compose up -d --build
 ```
 
-To switch models, set `OLLAMA_MODEL` in `docker-compose.yml` (default: `llama3:8b`).
+This takes a minute or two unless `backend/requirements.txt` or `backend/Dockerfile` changed.
+If `frontend/package.json` changed, run `npm install` in `frontend/` too.
 
-The API will be available at `http://localhost:8000`.
+### Stopping
+
+```bash
+docker compose down
+```
+
+Your index is kept in `data/`.
+
+### Security note
+
+The backend has no login, and `docker-compose.yml` mounts your home folder read-only so it can read
+the files you add. Its ports (8000, 8001 and 6379) also accept connections from other devices on
+your network. On shared Wi-Fi, stop the backend when you aren't using it.
 
 ## Running tests
 
-```bash
-# Install dependencies
-pip install -r backend/requirements.txt
+The unit tests need Python 3.10 or newer. macOS ships 3.9, so use a virtual environment
+(the backend image uses 3.11):
 
+```bash
+brew install python@3.11 tesseract   # tesseract is only needed for the image parser tests
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+```
+
+```bash
 # Unit tests — no Docker or Ollama required
 pytest tests/ -m "not slow"
 
@@ -137,13 +196,24 @@ Time-scoped search uses a numeric `ts` stored on each chunk at ingest. Chunks in
 
 ## Environment variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `REDIS_URL` | `redis://redis:6379/0` | Celery broker |
-| `CHROMA_PATH` | `/data/chroma` | ChromaDB persist directory |
-| `SQLITE_PATH` | `/data/personal_memory.db` | SQLite file path |
-| `OLLAMA_URL` | `http://host.docker.internal:11434` | Ollama endpoint |
-| `OLLAMA_MODEL` | `llama3:8b` | Ollama model name (e.g. `llama3.2:3b` for faster responses) |
-| `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Sentence transformer model |
+Most of these are set directly in `docker-compose.yml`, so change them there: a `.env` file does
+**not** override them. A `.env` file at the repo root only sets the variables marked "`.env`"
+below, which `docker-compose.yml` reads.
 
-Copy `.env.example` to `.env` to override any of these locally.
+| Variable | Value in Docker | Description |
+|----------|-----------------|-------------|
+| `OLLAMA_MODEL` | `llama3:8b` | Ollama model name (e.g. `llama3.2:3b` for faster responses). Set on the `api` service |
+| `OLLAMA_URL` | `http://host.docker.internal:11434` | Ollama endpoint |
+| `REDIS_URL` | `redis://redis:6379/0` | Celery broker |
+| `CHROMA_HOST`, `CHROMA_PORT` | `chroma`, `8000` | ChromaDB server |
+| `CHROMA_PATH` | not set | Local ChromaDB folder, used only when `CHROMA_HOST` is not set (e.g. tests) |
+| `SQLITE_PATH` | `/data/personal_memory.db` | SQLite file path |
+| `KG_PATH` | `/data/kg.json` | Knowledge graph file |
+| `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Sentence transformer model |
+| `NER_MODEL` | `en_core_web_sm` (default) | spaCy model for entity extraction (see `.env.example`) |
+| `WATCH_DIRS` | `.env`, empty | Comma-separated folders for the file watcher |
+| `JAS_DATA_DIR` | `.env`, `./data` | Where the index is stored |
+| `ABSTAIN_THRESHOLD` | `0.45` (default) | Minimum relevance before the app answers instead of saying it found nothing |
+| `BROWSER_HISTORY_MAX_ENTRIES` | `5000` (default) | Most browser history entries read per import |
+
+@https://github.com/cheesken/jas-project
